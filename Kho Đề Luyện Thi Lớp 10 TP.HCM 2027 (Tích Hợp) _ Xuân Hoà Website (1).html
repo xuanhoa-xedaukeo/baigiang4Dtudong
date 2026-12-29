@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Đề Luyện Thi Lớp 10 TP.HCM 2027 (Tích Hợp) | Xuân Hoà Website</title>
+  <style>
+    :root {
+      --bg-deep: #0b1f18;
+      --bg-board: #16382b;
+      --bg-light: #1e4b3a;
+      --gold: #f4c542;
+      --gold-dim: #c9a227;
+      --gold-soft: rgba(244, 197, 66, 0.14);
+      --chalk: #f4f7f2;
+      --muted: #c2d4c8;
+      --teal: #2dd4bf;
+      --sky: #38bdf8;
+      --amber: #fbbf24;
+      --coral: #fb7185;
+      --violet: #a78bfa;
+      --green: #4ade80;
+      --border: rgba(212, 175, 55, 0.52);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans); color: var(--chalk);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 6%, rgba(244, 197, 66, 0.09), transparent 40%),
+        linear-gradient(160deg, #0b1f18 0%, #16382b 52%, #0e261d 100%);
+      min-height: 100vh; line-height: 1.65; padding-bottom: 92px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 31, 24, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .badge { background: var(--gold); color: #14281d; font-weight: 800; font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+    .brand-title { font-weight: 800; letter-spacing: 0.05em; font-size: 0.95rem; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); border-left: 1px solid var(--border); padding-left: 9px; }
+    .brand-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      background: var(--bg-light); color: var(--chalk); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.79rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: #265c47; }
+    .btn.active, .btn.gold { background: var(--gold); color: #14281d; border-color: var(--gold); }
+    .avatar-xh {
+      width: 35px; height: 35px; border-radius: 50%; background: #102a20;
+      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.84rem; color: var(--gold);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px 14px 28px; }
+
+    /* Top Control Hub: Countdown + Timer */
+    .hub-bar {
+      display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; margin-bottom: 14px;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(27,67,50,0.96), rgba(14,38,29,0.98));
+      border: 2px solid var(--gold-dim); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.3vw, 1.72rem); color: #fffdf5; margin: 6px 0; }
+    .hero p { font-size: 0.9rem; color: var(--muted); }
+    .timer-box {
+      background: rgba(10, 28, 21, 0.86); border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg); padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .timer-display { font-size: 2rem; font-weight: 900; color: var(--gold); text-align: center; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+    .timer-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
+    /* Main Navigation Tabs */
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .tab-btn {
+      border: 1.5px solid rgba(255,255,255,0.16); border-radius: 999px;
+      padding: 8px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      color: var(--chalk); background: rgba(22, 56, 43, 0.94); transition: 0.18s ease;
+    }
+    .tab-btn.active { color: #11241a; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+    .tab-btn[data-view="home"].active { background: var(--gold); border-color: var(--gold); }
+    .tab-btn[data-view="de01"].active { background: var(--teal); border-color: var(--teal); }
+    .tab-btn[data-view="de02"].active { background: var(--sky); border-color: var(--sky); }
+    .tab-btn[data-view="de03"].active { background: var(--amber); border-color: var(--amber); }
+    .tab-btn[data-view="de04"].active { background: #fb7185; border-color: #fb7185; }
+    .tab-btn[data-view="de05"].active { background: #a78bfa; border-color: #a78bfa; }
+    .tab-btn[data-view="de06"].active { background: #2dd4bf; border-color: #2dd4bf; }
+    .tab-btn[data-view="de07"].active { background: #f4c542; border-color: #f4c542; }
+    .tab-btn[data-view="de08"].active { background: #4ade80; border-color: #4ade80; }
+    .tab-btn[data-view="notebook"].active { background: var(--coral); border-color: var(--coral); }
+
+    /* Sub-tabs inside an Exam */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .sub-btn {
+      background: rgba(11, 31, 24, 0.85); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .sub-btn.active { background: var(--gold); color: #12261b; border-color: var(--gold); }
+
+    .panel {
+      background: linear-gradient(155deg, rgba(23,59,45,0.98), rgba(14,38,29,0.98));
+      border: 2px solid var(--gold-dim); border-radius: var(--radius-lg);
+      padding: 20px 22px; box-shadow: var(--shadow);
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Exam Hub Cards */
+    .exam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .exam-card {
+      background: rgba(11, 31, 24, 0.85); border: 1.5px solid rgba(212,175,55,0.38);
+      border-radius: var(--radius-md); padding: 14px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .exam-card.ready { border-color: var(--green); }
+    .exam-card h3 { font-size: 1rem; color: var(--gold); }
+    .status-pill {
+      display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .status-ready { background: rgba(74, 222, 128, 0.16); color: var(--green); border: 1px solid var(--green); }
+    .status-soon { background: rgba(255,255,255,0.07); color: var(--muted); border: 1px solid rgba(255,255,255,0.2); }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1.5px solid var(--border); padding-bottom: 9px; margin-bottom: 14px;
+    }
+    .section-head h2 { font-family: var(--font-serif); font-size: 1.28rem; color: var(--gold); }
+    .section-tag { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-dim); color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .card {
+      background: rgba(11, 31, 24, 0.8); border: 1px solid rgba(212,175,55,0.38);
+      border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px;
+    }
+    .grid-2 .card { margin-bottom: 0; }
+    .card h3 { font-size: 0.99rem; color: var(--gold); margin-bottom: 7px; }
+    .card ul, .card ol { padding-left: 19px; font-size: 0.91rem; }
+    .card li { margin-bottom: 5px; }
+    .passage {
+      background: #0f271e; border: 1px solid rgba(244,197,66,0.35);
+      border-radius: 10px; padding: 13px 16px; font-family: var(--font-serif);
+      font-size: 0.95rem; line-height: 1.72; margin: 10px 0; color: #f8f6ea;
+    }
+    .poem { white-space: pre-line; text-align: center; font-style: italic; }
+    .svg-box { background: #0d251c; border: 1px solid rgba(244,197,66,0.35); border-radius: 10px; padding: 8px; text-align: center; margin: 8px 0; }
+    .answer-toggle {
+      background: var(--gold); color: #12281c; border: none; border-radius: 999px;
+      padding: 7px 14px; font-weight: 800; font-size: 0.81rem; cursor: pointer; margin-top: 8px;
+    }
+    .answer-panel {
+      display: none; margin-top: 9px; background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.45); border-radius: 10px; padding: 11px 14px; font-size: 0.89rem;
+    }
+    .answer-panel.open { display: block; }
+    .wc-box textarea, .note-input {
+      width: 100%; min-height: 110px; background: #0c2219; color: var(--chalk);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; font-family: var(--font-sans); font-size: 0.91rem; margin-top: 6px;
+    }
+    .eng-q { background: rgba(11,31,24,0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; font-size: 0.89rem; }
+    .eng-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+    .eng-opt { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 0.86rem; }
+    .eng-input { background: #0c2219; color: var(--chalk); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 0.87rem; width: 100%; max-width: 340px; margin-top: 5px; }
+    .eng-fb { font-size: 0.81rem; margin-top: 4px; font-weight: 700; }
+    .eng-fb.ok { color: var(--green); }
+    .eng-fb.no { color: var(--coral); }
+    .score-bar {
+      position: sticky; bottom: 14px; z-index: 25; background: #102b20; border: 2px solid var(--gold);
+      border-radius: 12px; padding: 10px 14px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-cta {
+      margin-top: 18px; background: #fff; color: #16382b; border-radius: var(--radius-lg);
+      padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; border: 2px solid var(--gold);
+    }
+    .footer-brand { display: flex; align-items: center; gap: 11px; }
+    .footer-badge { background: #16382b; color: var(--gold); padding: 5px 12px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; }
+    @media (max-width: 900px) {
+      .hub-bar { grid-template-columns: 1fr; }
+      .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .exam-grid, .grid-2, .eng-opts { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <span class="badge">KHO ĐỀ TÍCH HỢP 2027</span>
+      <span class="brand-title">XUÂN HOÀ WEBSITE</span>
+      <span class="brand-sub">Hưng Thuận · Lớp 9.15 · THCS Tân Bình</span>
+    </div>
+    <div class="brand-right">
+      <button class="btn" id="btnRead" onclick="toggleSpeech()">🔊 Đọc bài</button>
+      <div class="avatar-xh">XH</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hub-bar">
+      <div class="hero">
+        <span class="badge" style="background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-dim);">CV 14084/SGDĐT-QLCL · 28/12/2026</span>
+        <h1>Trung Tâm Luyện Thi Lớp 10 TP.HCM 2027</h1>
+        <p>Tích hợp trọn bộ <strong>Toán (7 bài) · Ngữ văn (2 phần + câu Tiếng Việt) · Tiếng Anh (40 câu tự chấm)</strong>, lưu điểm tự động, đồng hồ bấm giờ thật và sổ tay lỗi sai trên cùng 1 website duy nhất.</p>
+      </div>
+      <div class="timer-box">
+        <div style="text-align:center; font-size:0.78rem; color:var(--muted); font-weight:700;">⏳ ĐỒNG HỒ BẤM GIỜ LÀM ĐỀ · Còn <strong id="cdDays" style="color:var(--gold);">154</strong> ngày tới 01/06/2027</div>
+        <div class="timer-display" id="timerDisplay">120:00</div>
+        <div class="timer-row">
+          <button class="btn" onclick="setTimer(120)">Toán/Văn 120p</button>
+          <button class="btn" onclick="setTimer(90)">Anh 90p</button>
+          <button class="btn gold" id="timerToggle" onclick="toggleTimer()">▶ Bắt đầu</button>
+          <button class="btn" onclick="resetTimer()">↺</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-view="home" onclick="showView('home')">🏠 KHO ĐỀ (01–08)</button>
+      <button class="tab-btn" data-view="de01" onclick="showView('de01')">📘 ĐỀ 01</button>
+      <button class="tab-btn" data-view="de02" onclick="showView('de02')">📗 ĐỀ 02</button>
+      <button class="tab-btn" data-view="de03" onclick="showView('de03')">📙 ĐỀ 03</button>
+      <button class="tab-btn" data-view="de04" onclick="showView('de04')">📕 ĐỀ 04</button>
+      <button class="tab-btn" data-view="de05" onclick="showView('de05')">📔 ĐỀ 05</button>
+      <button class="tab-btn" data-view="de06" onclick="showView('de06')">📓 ĐỀ 06</button>
+      <button class="tab-btn" data-view="de07" onclick="showView('de07')">📕 ĐỀ 07</button>
+      <button class="tab-btn" data-view="de08" onclick="showView('de08')">🏆 ĐỀ 08</button>
+      <button class="tab-btn" data-view="notebook" onclick="showView('notebook')">📓 SỔ TAY LỖI SAI</button>
+    </nav>
+
+    <div class="panel">
+      <!-- HOME HUB -->
+      <section class="view active" id="view-home">
+        <div class="section-head">
+          <h2>Lộ trình 8 Bộ Đề Thi Thử (Toán · Văn · Anh)</h2>
+          <span class="section-tag" id="progressSummary">Đã mở: 8 / 8 bộ đề</span>
+        </div>
+        <div class="exam-grid" id="examGrid"></div>
+      </section>
+
+      <!-- ĐỀ 01 -->
+      <section class="view" id="view-de01">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de01','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de01','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de01','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('01')">✅ Đánh dấu xong Đề 01</button>
+        </div>
+        <div class="sub-pane" id="de01-toan">
+          <div class="section-head">
+            <h2>2. Đề thi thử Toán · Số 01 (120 phút · 7 bài)</h2>
+            <span class="section-tag">10,0 điểm · Sát chuẩn CV 14084</span>
+          </div>
+
+          <div class="card">
+            <h3>Bài 1 (1,5 điểm) — Hàm số y = ax² và đồ thị</h3>
+            <p>Cho hàm số <i>y</i> = −(1/2)<i>x</i>² có đồ thị là (<i>P</i>).</p>
+            <ol>
+              <li>a) Vẽ đồ thị (<i>P</i>) trên mặt phẳng tọa độ <i>Oxy</i>.</li>
+              <li>b) Tìm tất cả các điểm <i>M</i> thuộc (<i>P</i>) có tung độ bằng −8.</li>
+            </ol>
+            <div class="svg-box">
+              <svg viewBox="0 0 260 190" width="240" height="auto" xmlns="http://www.w3.org/2000/svg" aria-label="Đồ thị parabol y = -0.5x^2">
+                <rect x="0" y="0" width="260" height="190" fill="#0d251c"/>
+                <g stroke="rgba(255,255,255,0.09)" stroke-width="1">
+                  <line x1="30" y1="20" x2="30" y2="175"/><line x1="55" y1="20" x2="55" y2="175"/>
+                  <line x1="80" y1="20" x2="80" y2="175"/><line x1="105" y1="20" x2="105" y2="175"/>
+                  <line x1="155" y1="20" x2="155" y2="175"/><line x1="180" y1="20" x2="180" y2="175"/>
+                  <line x1="205" y1="20" x2="205" y2="175"/><line x1="230" y1="20" x2="230" y2="175"/>
+                  <line x1="20" y1="60" x2="240" y2="60"/><line x1="20" y1="90" x2="240" y2="90"/>
+                  <line x1="20" y1="120" x2="240" y2="120"/><line x1="20" y1="150" x2="240" y2="150"/>
+                </g>
+                <line x1="15" y1="30" x2="245" y2="30" stroke="#f4c542" stroke-width="1.5"/>
+                <line x1="130" y1="180" x2="130" y2="12" stroke="#f4c542" stroke-width="1.5"/>
+                <path d="M 30 150 Q 130 -90 230 150" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+                <circle cx="30" cy="150" r="4" fill="#fb7185"/>
+                <circle cx="230" cy="150" r="4" fill="#fb7185"/>
+                <circle cx="130" cy="30" r="3.5" fill="#f4c542"/>
+                <text x="136" y="23" fill="#f4c542" font-size="11" font-weight="bold">y</text>
+                <text x="242" y="25" fill="#f4c542" font-size="11" font-weight="bold">x</text>
+                <text x="135" y="42" fill="#f4f7f2" font-size="10">O</text>
+                <text x="36" y="164" fill="#fb7185" font-size="10">(-4; -8)</text>
+                <text x="182" y="164" fill="#fb7185" font-size="10">(4; -8)</text>
+              </svg>
+            </div>
+            <button class="answer-toggle" onclick="toggleAnswer('t1')">👁️ Xem lời giải Bài 1</button>
+            <div class="answer-panel" id="t1">
+              <p><strong>a)</strong> Lập bảng giá trị 5 điểm: <i>x</i> ∈ {−4; −2; 0; 2; 4} ⇒ <i>y</i> ∈ {−8; −2; 0; −2; −8}. Đồ thị (<i>P</i>) là đường cong parabol nằm phía dưới trục hoành, đỉnh <i>O</i>(0; 0), nhận <i>Oy</i> làm trục đối xứng.</p>
+              <p><strong>b)</strong> Thay <i>y</i> = −8 vào <i>y</i> = −(1/2)<i>x</i>²: −8 = −(1/2)<i>x</i>² ⇔ <i>x</i>² = 16 ⇔ <i>x</i> = 4 hoặc <i>x</i> = −4. Vậy có hai điểm thỏa mãn là <strong><i>M</i>₁(4; −8)</strong> và <strong><i>M</i>₂(−4; −8)</strong>.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; hệ thức Vi-ét</h3>
+            <p>Cho phương trình <i>x</i>² − 5<i>x</i> + 3 = 0.</p>
+            <ol>
+              <li>a) Chứng minh phương trình luôn có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂.</li>
+              <li>b) Không giải phương trình, tính giá trị biểu thức <i>P</i> = <i>x</i>₁² + <i>x</i>₂² − <i>x</i>₁<i>x</i>₂.</li>
+            </ol>
+            <button class="answer-toggle" onclick="toggleAnswer('t2')">👁️ Xem lời giải Bài 2</button>
+            <div class="answer-panel" id="t2">
+              <p><strong>a)</strong> Ta có <i>a</i> = 1 ≠ 0, <i>b</i> = −5, <i>c</i> = 3. Biệt thức Δ = (−5)² − 4·1·3 = 25 − 12 = 13 &gt; 0. Vậy phương trình có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂.</p>
+              <p><strong>b)</strong> Theo định lí Vi-ét (sau khi đã chứng minh Δ &gt; 0): <i>x</i>₁ + <i>x</i>₂ = −<i>b/a</i> = 5 và <i>x</i>₁<i>x</i>₂ = <i>c/a</i> = 3.<br/>
+              Khi đó <i>P</i> = (<i>x</i>₁ + <i>x</i>₂)² − 3<i>x</i>₁<i>x</i>₂ = 5² − 3·3 = 25 − 9 = <strong>16</strong>.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Bài 3 (1,0 điểm) — Thực tế Thống kê &amp; Xác suất</h3>
+              <p>Một hộp kín đựng 20 tấm thẻ cùng loại đánh số từ 1 đến 20. Rút ngẫu nhiên 1 thẻ. Tính xác suất để rút được thẻ ghi số <strong>chia hết cho 3</strong>.</p>
+              <button class="answer-toggle" onclick="toggleAnswer('t3')">👁️ Xem lời giải Bài 3</button>
+              <div class="answer-panel" id="t3">
+                <p>Không gian mẫu có 20 kết quả đồng khả năng. Các số từ 1 đến 20 chia hết cho 3 là: {3; 6; 9; 12; 15; 18} (có 6 kết quả thuận lợi).<br/>Xác suất cần tìm: <i>P</i> = 6/20 = 3/10 = <strong>0,3</strong> (tức 30%).</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Bài 4 (1,5 điểm) — Lập biểu thức đại số thực tế</h3>
+              <p>Một cửa hàng sách bán đồng giá <i>x</i> đồng/quyển vở (niêm yết 12.000đ/quyển). Nhân dịp khai giảng, khách mua <strong>từ quyển thứ 11 trở đi</strong> được giảm 15% trên mỗi quyển thêm đó.</p>
+              <ol>
+                <li>a) Viết biểu thức <i>A(x)</i> biểu thị tổng số tiền khi mua <i>x</i> quyển vở (<i>x</i> &gt; 10, <i>x</i> ∈ ℕ).</li>
+                <li>b) Bạn An trả tổng cộng 222.000 đồng. Hỏi An đã mua bao nhiêu quyển vở?</li>
+              </ol>
+              <button class="answer-toggle" onclick="toggleAnswer('t4')">👁️ Xem lời giải Bài 4</button>
+              <div class="answer-panel" id="t4">
+                <p><strong>a)</strong> Giá mỗi quyển từ quyển thứ 11: 12.000 × 0,85 = 10.200 đồng.<br/>
+                <i>A(x)</i> = 10 × 12.000 + (<i>x</i> − 10) × 10.200 = <strong>10.200<i>x</i> + 18.000</strong> (đồng).</p>
+                <p><strong>b)</strong> 10.200<i>x</i> + 18.000 = 222.000 ⇔ 10.200<i>x</i> = 204.000 ⇔ <strong><i>x</i> = 20</strong> (quyển, thỏa <i>x</i> &gt; 10).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Bài 5 (1,0 điểm) — Thực tế Hình học</h3>
+              <p>Một lon nước hình trụ có bán kính đáy <i>R</i> = 3 cm và chiều cao <i>h</i> = 10 cm. Tính diện tích xung quanh <i>S</i><sub>xq</sub> và thể tích <i>V</i> của lon (lấy π ≈ 3,14, làm tròn 1 chữ số thập phân).</p>
+              <button class="answer-toggle" onclick="toggleAnswer('t5')">👁️ Xem lời giải Bài 5</button>
+              <div class="answer-panel" id="t5">
+                <p><i>S</i><sub>xq</sub> = 2π<i>Rh</i> = 2 × 3,14 × 3 × 10 = <strong>188,4 cm²</strong>.<br/>
+                <i>V</i> = π<i>R</i>²<i>h</i> = 3,14 × 3² × 10 = <strong>282,6 cm³</strong>.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Bài 6 (1,0 điểm) — Thực tế Hệ phương trình</h3>
+              <p>Lớp 9A đặt 2 loại vé tham quan: vé học sinh và vé người lớn. Mua 30 vé học sinh và 2 vé người lớn hết <strong>1.680.000đ</strong>. Biết 1 vé người lớn đắt hơn 1 vé học sinh <strong>40.000đ</strong>. Tính giá mỗi loại vé.</p>
+              <button class="answer-toggle" onclick="toggleAnswer('t6')">👁️ Xem lời giải Bài 6</button>
+              <div class="answer-panel" id="t6">
+                <p>Gọi giá vé HS là <i>x</i>, giá vé NL là <i>y</i> (<i>x, y</i> &gt; 0, đơn vị: nghìn đồng).<br/>
+                Hệ PT: 30<i>x</i> + 2<i>y</i> = 1680 và <i>y</i> − <i>x</i> = 40 ⇒ 30<i>x</i> + 2(<i>x</i> + 40) = 1680 ⇔ 32<i>x</i> = 1600 ⇔ <strong><i>x</i> = 50</strong>, suy ra <strong><i>y</i> = 90</strong>.<br/>
+                Vậy giá vé học sinh là <strong>50.000đ</strong>, giá vé người lớn là <strong>90.000đ</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý chuẩn cấu trúc)</h3>
+            <p>Từ điểm <i>A</i> nằm ngoài đường tròn (<i>O; R</i>) sao cho <i>OA</i> = 2<i>R</i>, kẻ hai tiếp tuyến <i>AB, AC</i> đến (<i>O</i>) (<i>B, C</i> là tiếp điểm). Gọi <i>H</i> là giao điểm của <i>OA</i> và <i>BC</i>.</p>
+            <ol>
+              <li>a) Chứng minh 4 điểm <i>A, B, O, C</i> cùng thuộc một đường tròn và <i>OA</i> ⊥ <i>BC</i> tại <i>H</i>.</li>
+              <li>b) Kẻ đường kính <i>BD</i> của (<i>O</i>), <i>AD</i> cắt (<i>O</i>) tại <i>E</i> (<i>E</i> ≠ <i>D</i>). Chứng minh <i>AB</i>² = <i>AE·AD</i> và ∠<i>AHE</i> = ∠<i>ADO</i>.</li>
+              <li>c) Tính độ dài đoạn <i>OH</i> và diện tích tam giác <i>ABC</i> theo <i>R</i>.</li>
+            </ol>
+            <button class="answer-toggle" onclick="toggleAnswer('t7')">👁️ Xem lời giải Bài 7</button>
+            <div class="answer-panel" id="t7">
+              <p><strong>a)</strong> Vì <i>AB, AC</i> là tiếp tuyến nên ∠<i>ABO</i> = ∠<i>ACO</i> = 90°. Suy ra <i>B, C</i> cùng nhìn <i>AO</i> dưới góc vuông → 4 điểm <i>A, B, O, C</i> cùng thuộc đường tròn đường kính <i>OA</i>. Lại có <i>AB = AC</i> (tính chất 2 tiếp tuyến cắt nhau) và <i>OB = OC = R</i> → <i>OA</i> là đường trung trực của <i>BC</i> → <i>OA</i> ⊥ <i>BC</i> tại <i>H</i>.</p>
+              <p><strong>b)</strong> △<i>ABE</i> ∽ △<i>ADB</i> (g-g, chung ∠<i>BAD</i>, ∠<i>ABE</i> = ∠<i>ADB</i> cùng chắn cung <i>BE</i>) ⇒ <i>AB</i>² = <i>AE·AD</i>. Mặt khác trong △<i>ABO</i> vuông tại <i>B</i>, đường cao <i>BH</i>: <i>AB</i>² = <i>AH·AO</i>. Suy ra <i>AE·AD</i> = <i>AH·AO</i> ⇒ △<i>AHE</i> ∽ △<i>ADO</i> (c-g-c) ⇒ ∠<i>AHE</i> = ∠<i>ADO</i>.</p>
+              <p><strong>c)</strong> Trong △<i>ABO</i> vuông tại <i>B</i>, đường cao <i>BH</i>: <i>OH</i> = <i>OB</i>²/<i>OA</i> = <i>R</i>²/(2<i>R</i>) = <strong><i>R</i>/2</strong>.<br/>
+              <i>AH</i> = <i>OA</i> − <i>OH</i> = 3<i>R</i>/2. <i>BH</i> = √(<i>OB</i>² − <i>OH</i>²) = (<i>R</i>√3)/2 ⇒ <i>BC</i> = <i>R</i>√3.<br/>
+              Vậy <i>S</i><sub>△ABC</sub> = (1/2)·<i>AH·BC</i> = <strong>(3<i>R</i>²√3)/4</strong>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sub-pane" id="de01-van" style="display:none;">
+          <div class="section-head">
+            <h2>3. Đề thi thử Ngữ văn · Số 01 (120 phút)</h2>
+            <span class="section-tag">Tổng ngữ liệu: 252 chữ (≤ 1.300 chữ)</span>
+          </div>
+
+          <div class="card">
+            <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+            <div class="passage poem"><strong>Bàn tay mẹ qua mùa thi</strong>
+Đêm cuối hạ ve thôi kêu ngoài ngõ,
+Ngọn đèn bàn còn thức cạnh trang văn.
+Mẹ lặng lẽ đặt ly sữa ấm,
+Rồi khẽ khàng khép lại cánh cửa ngăn.
+
+Bàn tay mẹ có mùi dầu gió cũ,
+Những vết chai nằm ngủ giữa mùa mưa.
+Chẳng nói lời nào về điểm số cao thấp,
+Mẹ chỉ hỏi: “Hôm nay con ngủ đủ chưa?”
+
+Tôi lớn lên giữa mùa thi đầy gió,
+Tưởng cánh buồm tự vượt được sóng xa.
+Ngoảnh đầu lại mới hay nơi bến lặng,
+Là bóng mẹ gầy soi sáng cả đêm qua.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+
+            <p><strong>Câu 1 (3,0 điểm):</strong></p>
+            <ol>
+              <li>(0,75đ) Xác định thể thơ và nhân vật trữ tình của đoạn thơ trên.</li>
+              <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Xác định <strong>cách dẫn trực tiếp</strong> trong khổ thơ thứ hai và cho biết dấu câu nào được dùng để đánh dấu lời dẫn đó.</li>
+              <li>(0,75đ) Phân tích tác dụng của biện pháp tu từ ẩn dụ trong hai câu thơ cuối: <em>“Tưởng cánh buồm tự vượt được sóng xa / Ngoảnh đầu lại mới hay nơi bến lặng”</em>.</li>
+              <li>(0,75đ) Từ câu hỏi của mẹ: <em>“Hôm nay con ngủ đủ chưa?”</em>, em rút ra thông điệp gì về tình cảm gia đình trong mùa thi? (3–5 câu).</li>
+            </ol>
+            <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết một đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề, những nét đặc sắc về hình thức nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+
+            <div class="wc-box" style="margin-top:10px;">
+              <textarea id="wcInput1" placeholder="Luyện viết đoạn văn ~200 chữ tại đây để máy đếm chữ tự động..." oninput="updateWC('1')"></textarea>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+                <span>Số chữ: <strong id="wcNum1" style="color:var(--gold);">0</strong></span>
+                <span id="wcHint1" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+              </div>
+            </div>
+
+            <button class="answer-toggle" onclick="toggleAnswer('van1')">👁️ Xem gợi ý chấm Phần 1</button>
+            <div class="answer-panel" id="van1">
+              <ul>
+                <li><strong>1a:</strong> Thể thơ tám chữ (dòng 3 khổ 1 có 7 chữ — biến thể nhịp nhẹ); nhân vật trữ tình: người con (“tôi”).</li>
+                <li><strong>1b (Tiếng Việt):</strong> Lời dẫn trực tiếp: <em>“Hôm nay con ngủ đủ chưa?”</em> — được đặt sau <strong>dấu hai chấm (:)</strong> và trong <strong>dấu ngoặc kép (“ ”)</strong>.</li>
+                <li><strong>1c:</strong> Ẩn dụ <em>cánh buồm</em> (người con), <em>sóng xa</em> (khó khăn mùa thi/trưởng thành), <em>bến lặng</em> (vòng tay chở che của mẹ) → tôn vinh sự nâng đỡ âm thầm, bền bỉ của tình mẫu tử.</li>
+                <li><strong>1d:</strong> Tình thương đích thực đặt sức khoẻ và bình yên của con lên trên điểm số.</li>
+                <li><strong>Câu 2 (2,0đ):</strong> 1 đoạn văn duy nhất (180–230 chữ), nêu rõ chủ đề tình mẫu tử mùa thi + nghệ thuật (chi tiết đời thường giàu sức gợi, ẩn dụ, giọng tâm tình ấm áp) + hiệu quả thẩm mĩ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu văn bản thông tin &amp; Bài văn NLXH</h3>
+            <div class="passage"><strong>Học sinh thời đại số và bài toán dùng AI có trách nhiệm</strong><br/>
+              Hiện nay, nhiều học sinh trung học đã quen với việc sử dụng công cụ trí tuệ nhân tạo (AI) để tìm ý tưởng, tóm tắt bài học hoặc luyện viết ngoại ngữ. Nếu biết cách đặt câu hỏi và tự kiểm chứng, AI có thể đóng vai trò như một gia sư hỗ trợ tự học hiệu quả, tiết kiệm thời gian tra cứu. Tuy nhiên, việc lạm dụng AI để chép nguyên văn bài làm đang làm suy giảm tư duy độc lập, khả năng diễn đạt cá nhân và tính trung thực trong học đường. Giáo dục hiện đại vì thế đặt ra yêu cầu cấp thiết: trang bị cho học sinh thói quen làm chủ công nghệ thay vì để công nghệ làm thay phần việc tư duy của chính mình.<br/>
+              <span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span>
+            </div>
+            <p><strong>Câu 1 (1,0 điểm):</strong></p>
+            <ol>
+              <li>(0,5đ) Theo văn bản, lợi ích tích cực của việc dùng AI đúng cách là gì?</li>
+              <li>(0,5đ) Nêu hai hệ luỵ chính khi học sinh lạm dụng AI để chép nguyên văn bài làm.</li>
+            </ol>
+            <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận xã hội đề xuất các <strong>giải pháp khả thi</strong> giúp học sinh sử dụng AI an toàn, trung thực và hiệu quả trong học tập.</p>
+            <button class="answer-toggle" onclick="toggleAnswer('van2')">👁️ Xem gợi ý chấm Phần 2</button>
+            <div class="answer-panel" id="van2">
+              <p><strong>Câu 1:</strong> (a) Gia sư hỗ trợ tự học hiệu quả, tiết kiệm thời gian tra cứu. (b) Suy giảm tư duy độc lập, khả năng diễn đạt cá nhân, tính trung thực học đường.</p>
+              <p style="margin-top:6px;"><strong>Câu 2 (4,0đ):</strong> Triển khai đủ Mở bài – Thực trạng/Nguyên nhân – Hệ thống giải pháp khả thi theo 3 tầng: <em>Cá nhân</em> (quy tắc “Tự nghĩ trước – Hỏi AI sau”, kiểm chứng SGK) → <em>Gia đình</em> (đặt khung giờ dùng thiết bị, khích lệ trung thực) → <em>Nhà trường</em> (hướng dẫn prompt học tập, tăng kiểm tra trải nghiệm/thuyết trình) – Kết bài.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sub-pane" id="de01-anh" style="display:none;">
+          <div id="engRoot1"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 01: <span id="engScore1" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(1)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(1)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 02 -->
+      <section class="view" id="view-de02">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de02','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de02','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de02','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('02')">✅ Đánh dấu xong Đề 02</button>
+        </div>
+        <div class="sub-pane" id="de02-toan">
+          <div class="section-head">
+            <h2>Đề số 02 · Môn Toán (120 phút · 7 bài)</h2>
+            <span class="section-tag">10,0 điểm</span>
+          </div>
+
+          <div class="card">
+            <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+            <p>Cho hàm số <i>y</i> = (1/4)<i>x</i>² có đồ thị là (<i>P</i>).</p>
+            <ol>
+              <li>a) Vẽ đồ thị (<i>P</i>) trên mặt phẳng tọa độ <i>Oxy</i>.</li>
+              <li>b) Tìm tất cả các điểm <i>N</i> thuộc (<i>P</i>) có <strong>hoành độ bằng tung độ</strong>.</li>
+            </ol>
+            <button class="answer-toggle" onclick="toggleAnswer('m1')">👁️ Xem lời giải Bài 1</button>
+            <div class="answer-panel" id="m1">
+              <p><strong>a)</strong> Lập bảng 5 điểm: <i>x</i> ∈ {−4; −2; 0; 2; 4} ⇒ <i>y</i> ∈ {4; 1; 0; 1; 4}. Đồ thị (<i>P</i>) là parabol nằm phía trên trục hoành, đỉnh <i>O</i>(0; 0).</p>
+              <p><strong>b)</strong> Điểm <i>N(x; y)</i> có <i>x = y</i> và thuộc (<i>P</i>) nên: <i>x</i> = (1/4)<i>x</i>² ⇔ <i>x</i>² − 4<i>x</i> = 0 ⇔ <i>x(x − 4)</i> = 0 ⇔ <i>x</i> = 0 hoặc <i>x</i> = 4.<br/>Vậy có hai điểm: <strong><i>N</i>₁(0; 0)</strong> và <strong><i>N</i>₂(4; 4)</strong>.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+            <p>Cho phương trình <i>x</i>² − 4<i>x</i> − 2 = 0.</p>
+            <ol>
+              <li>a) Chứng minh phương trình có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂.</li>
+              <li>b) Không giải phương trình, tính giá trị biểu thức <i>Q</i> = 1/<i>x</i>₁ + 1/<i>x</i>₂.</li>
+            </ol>
+            <button class="answer-toggle" onclick="toggleAnswer('m2')">👁️ Xem lời giải Bài 2</button>
+            <div class="answer-panel" id="m2">
+              <p><strong>a)</strong> <i>a</i> = 1 ≠ 0, <i>b</i> = −4, <i>c</i> = −2. Ta có Δ = (−4)² − 4·1·(−2) = 16 + 8 = 24 &gt; 0 → PT có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂ (và đều khác 0 vì <i>c</i> = −2 ≠ 0).</p>
+              <p><strong>b)</strong> Theo Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 4 và <i>x</i>₁<i>x</i>₂ = −2. Vậy <i>Q</i> = (<i>x</i>₁ + <i>x</i>₂)/(<i>x</i>₁<i>x</i>₂) = 4/(−2) = <strong>−2</strong>.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Bài 3 (1,0 điểm) — Xác suất thực tế</h3>
+              <p>Một túi đựng 20 viên bi cùng kích thước gồm <strong>5 bi đỏ, 7 bi xanh, 8 bi vàng</strong>. Lấy ngẫu nhiên 1 viên bi. Tính xác suất lấy được:</p>
+              <ol>
+                <li>a) Một viên bi màu xanh.</li>
+                <li>b) Một viên bi <strong>không phải</strong> màu đỏ.</li>
+              </ol>
+              <button class="answer-toggle" onclick="toggleAnswer('m3')">👁️ Xem lời giải Bài 3</button>
+              <div class="answer-panel" id="m3">
+                <p><strong>a)</strong> <i>P</i>(xanh) = 7/20 = <strong>0,35</strong> (35%).</p>
+                <p><strong>b)</strong> Số bi không đỏ: 7 + 8 = 15 → <i>P</i> = 15/20 = 3/4 = <strong>0,75</strong> (75%).</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Bài 4 (1,5 điểm) — Lập biểu thức thực tế</h3>
+              <p>Một hãng xe tính cước: 1 km đầu là <strong>14.000đ</strong>; mỗi km tiếp theo (từ km thứ 2 trở đi) là <strong>12.000đ/km</strong>.</p>
+              <ol>
+                <li>a) Viết biểu thức <i>T(x)</i> biểu thị số tiền phải trả khi đi <i>x</i> km (<i>x</i> &gt; 1).</li>
+                <li>b) Bác Tư trả <strong>146.000đ</strong>. Hỏi bác đã đi bao nhiêu km?</li>
+              </ol>
+              <button class="answer-toggle" onclick="toggleAnswer('m4')">👁️ Xem lời giải Bài 4</button>
+              <div class="answer-panel" id="m4">
+                <p><strong>a)</strong> <i>T(x)</i> = 14.000 + 12.000(<i>x</i> − 1) = <strong>12.000<i>x</i> + 2.000</strong> (đồng).</p>
+                <p><strong>b)</strong> 12.000<i>x</i> + 2.000 = 146.000 ⇔ 12.000<i>x</i> = 144.000 ⇔ <strong><i>x</i> = 12 km</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Bài 5 (1,0 điểm) — Hình học thực tế</h3>
+              <p>Một bể cá hình hộp chữ nhật (<strong>không nắp</strong>) dài 80 cm, rộng 50 cm, cao 40 cm. Tính:</p>
+              <ol>
+                <li>a) Diện tích kính cần dùng (theo m²).</li>
+                <li>b) Dung tích tối đa của bể (theo lít, biết 1 dm³ = 1 L).</li>
+              </ol>
+              <button class="answer-toggle" onclick="toggleAnswer('m5')">👁️ Xem lời giải Bài 5</button>
+              <div class="answer-panel" id="m5">
+                <p>Đổi đơn vị: 0,8 m; 0,5 m; 0,4 m.<br/>
+                <strong>a)</strong> <i>S</i><sub>kính</sub> = <i>S</i><sub>đáy</sub> + <i>S</i><sub>xq</sub> = 0,8·0,5 + 2(0,8 + 0,5)·0,4 = 0,4 + 1,04 = <strong>1,44 m²</strong>.<br/>
+                <strong>b)</strong> <i>V</i> = 0,8·0,5·0,4 = 0,16 m³ = 160 dm³ = <strong>160 lít</strong>.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Bài 6 (1,0 điểm) — Bất phương trình thực tế</h3>
+              <p>Hưng mang <strong>150.000đ</strong> đi nhà sách. Em mua 1 cuốn sách tham khảo giá <strong>66.000đ</strong> và một số quyển vở giá <strong>12.000đ/quyển</strong>. Hỏi em mua được tối đa bao nhiêu quyển vở?</p>
+              <button class="answer-toggle" onclick="toggleAnswer('m6')">👁️ Xem lời giải Bài 6</button>
+              <div class="answer-panel" id="m6">
+                <p>Gọi <i>x</i> là số quyển vở (<i>x</i> ∈ ℕ).<br/>
+                BPT: 66.000 + 12.000<i>x</i> ≤ 150.000 ⇔ 12.000<i>x</i> ≤ 84.000 ⇔ <strong><i>x</i> ≤ 7</strong>.<br/>
+                Vậy mua được tối đa <strong>7 quyển vở</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý)</h3>
+            <p>Cho tam giác <i>ABC</i> nhọn (<i>AB</i> &lt; <i>AC</i>) có ba đường cao <i>AD, BE, CF</i> cắt nhau tại trực tâm <i>H</i>.</p>
+            <ol>
+              <li>a) Chứng minh 4 điểm <i>B, F, E, C</i> cùng thuộc đường tròn đường kính <i>BC</i>.</li>
+              <li>b) Chứng minh <i>AE · AC</i> = <i>AF · AB</i>.</li>
+              <li>c) Cho <i>BC</i> = 10 cm và <i>AD</i> = 8 cm. Tính bán kính đường tròn đi qua 4 điểm <i>B, F, E, C</i> và diện tích tam giác <i>ABC</i>.</li>
+            </ol>
+            <button class="answer-toggle" onclick="toggleAnswer('m7')">👁️ Xem lời giải Bài 7</button>
+            <div class="answer-panel" id="m7">
+              <p><strong>a)</strong> Vì <i>BE</i> ⊥ <i>AC</i> và <i>CF</i> ⊥ <i>AB</i> nên ∠<i>BEC</i> = ∠<i>BFC</i> = 90°. Hai đỉnh <i>E, F</i> cùng nhìn <i>BC</i> dưới góc vuông → 4 điểm <i>B, F, E, C</i> cùng thuộc đường tròn đường kính <i>BC</i>.</p>
+              <p><strong>b)</strong> Xét △<i>ABE</i> và △<i>ACF</i> có ∠<i>A</i> chung và ∠<i>AEB</i> = ∠<i>AFC</i> = 90° ⇒ △<i>ABE</i> ∽ △<i>ACF</i> (g-g) ⇒ <i>AE/AF = AB/AC</i> ⇒ <strong><i>AE · AC = AF · AB</i></strong>.</p>
+              <p><strong>c)</strong> Bán kính đường tròn đường kính <i>BC</i> là <i>R</i> = <i>BC</i>/2 = 10/2 = <strong>5 cm</strong>.<br/>
+              Diện tích: <i>S</i><sub>△ABC</sub> = (1/2) · <i>BC · AD</i> = (1/2) · 10 · 8 = <strong>40 cm²</strong>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sub-pane" id="de02-van" style="display:none;">
+          <div class="section-head">
+            <h2>Đề số 02 · Môn Ngữ văn (120 phút)</h2>
+            <span class="section-tag">Tổng ngữ liệu: 204 chữ (≤ 1.300 chữ)</span>
+          </div>
+
+          <div class="card">
+            <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+            <div class="passage poem"><strong>Chiếc xe đạp của cha</strong>
+Sớm sương rơi trên con đường nhỏ,
+Tiếng líp xe khẽ thức góc sân nhà.
+Chiếc áo sờn vai màu bạc gió,
+Vẫn đều chân chở nắng qua ngã ba.
+
+Có những chiều mưa giăng phố xá,
+Cha nhường con chiếc áo mưa xanh.
+Nụ cười hiền sau màn hơi nước:
+“Ráng lên con, sắp tới cổng trường nhanh!”
+
+Mai bước ra giữa đời rộng lớn,
+Những chặng đường xa tít chân mây.
+Trong tim con vẫn còn nguyên vẹn,
+Nhịp bánh xe cha lăn mỗi ngày.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+
+            <p><strong>Câu 1 (3,0 điểm):</strong></p>
+            <ol>
+              <li>(0,75đ) Xác định thể thơ và hình ảnh trung tâm xuyên suốt đoạn thơ.</li>
+              <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Tìm một <strong>từ láy tượng thanh hoặc gợi hình ảnh</strong> trong khổ thơ thứ nhất và nêu tác dụng.</li>
+              <li>(0,75đ) Chi tiết <em>“Cha nhường con chiếc áo mưa xanh”</em> thể hiện điều gì về tình cảm của người cha?</li>
+              <li>(0,75đ) Theo em, người con cần làm gì để xứng đáng với những chặng đường cha đã lặng lẽ đồng hành? (3–5 câu).</li>
+            </ol>
+            <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết một đoạn văn (khoảng 200 chữ) ghi lại <strong>cảm nghĩ của em</strong> về đoạn thơ trên.</p>
+            <div class="wc-box">
+              <textarea id="wcInput2" placeholder="Gõ đoạn văn cảm nghĩ (~200 chữ) tại đây..." oninput="updateWC('2')"></textarea>
+              <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+                <span>Số chữ: <strong id="wcNum2" style="color:var(--gold);">0</strong></span>
+                <span id="wcHint2" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+              </div>
+            </div>
+            <button class="answer-toggle" onclick="toggleAnswer('v1')">👁️ Xem gợi ý chấm Phần 1</button>
+            <div class="answer-panel" id="v1">
+              <ul>
+                <li><strong>1a:</strong> Thể thơ bảy/tám chữ linh hoạt (chủ yếu 7–8 chữ); hình ảnh trung tâm: chiếc xe đạp / người cha.</li>
+                <li><strong>1b (Tiếng Việt):</strong> Từ <em>“sờn vai”</em> hoặc <em>“đều chân”</em> / từ gợi hình ảnh <em>“lăn mỗi ngày”</em>, hoặc âm thanh <em>“khẽ thức”</em> (lưu ý học sinh giải thích đúng nghĩa biểu cảm, nếu tìm từ láy chuẩn: có thể nêu cụm gợi hình <em>“sương rơi”, “rộng lớn”</em> / mở rộng ôn kỹ phân biệt từ láy và từ ghép).</li>
+                <li><strong>1c:</strong> Sự hi sinh, che chở âm thầm, sẵn sàng chịu ướt để con được bình an đến trường.</li>
+                <li><strong>Câu 2:</strong> 1 đoạn văn duy nhất (~200 chữ), kết hợp nêu cảm xúc cá nhân + nghệ thuật bình dị, hình ảnh giàu tình cảm.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu văn bản nghị luận &amp; NLXH 4,0 điểm</h3>
+            <div class="passage"><strong>Sức mạnh của những thói quen nhỏ mỗi ngày</strong><br/>
+              Nhiều người thường chờ đợi một bước ngoặt lớn để thay đổi bản thân, nhưng thực tế thành công lại được dệt nên từ những thói quen rất nhỏ được lặp lại đều đặn. Mười lăm phút đọc sách mỗi tối, ba mươi phút đi bộ mỗi sáng hay một lần tự kiểm tra lại bài giải trước khi đi ngủ đều tạo ra sự tích luỹ âm thầm. Khi ta kiên trì với những việc tưởng chừng giản dị ấy, sự tự tin và năng lực nội tại sẽ lớn lên từng ngày mà không cần đến bất kì phép màu nào.<br/>
+              <span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span>
+            </div>
+            <p><strong>Câu 1 (1,0 điểm):</strong></p>
+            <ol>
+              <li>(0,5đ) Xác định luận đề (vấn đề chính) được bàn luận trong đoạn trích.</li>
+              <li>(0,5đ) Nêu hai bằng chứng/ví dụ về thói quen nhỏ được tác giả đưa ra.</li>
+            </ol>
+            <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận về một vấn đề đời sống: em có <strong>đồng tình</strong> với quan điểm <em>“Thành công lớn bắt đầu từ những thói quen nhỏ đều đặn mỗi ngày”</em> không? Hãy trình bày rõ ý kiến cùng lí lẽ và bằng chứng thuyết phục.</p>
+            <button class="answer-toggle" onclick="toggleAnswer('v2')">👁️ Xem gợi ý chấm Phần 2</button>
+            <div class="answer-panel" id="v2">
+              <p><strong>Câu 1:</strong> (a) Giá trị/sức mạnh của việc duy trì thói quen nhỏ mỗi ngày. (b) “Mười lăm phút đọc sách mỗi tối”, “ba mươi phút đi bộ mỗi sáng”, “tự kiểm tra bài giải trước khi ngủ”.</p>
+              <p style="margin-top:6px;"><strong>Câu 2 (4,0đ):</strong> Mở bài nêu rõ lập trường (đồng tình) → Giải thích khái niệm thói quen nhỏ → 2–3 lí lẽ (tạo hiệu ứng tích luỹ, rèn kỉ luật, giảm áp lực trì hoãn) kèm dẫn chứng thực tế (việc ôn thi 10 mỗi ngày 2 đề nhỏ) → Phản biện (nhưng thói quen phải đúng hướng và gắn mục tiêu rõ) → Kết bài &amp; bài học hành động.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sub-pane" id="de02-anh" style="display:none;">
+          <div id="engRoot2"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 02: <span id="engScore2" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(2)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(2)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 03 -->
+      <section class="view" id="view-de03">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de03','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de03','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de03','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('03')">✅ Đánh dấu xong Đề 03</button>
+        </div>
+        <div class="sub-pane" id="de03-toan">
+<div class="section-head">
+  <h2>Đề số 03 · Môn Toán (120 phút · 7 bài)</h2>
+  <span class="section-tag">10,0 điểm · Mức: Nền chắc</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho hàm số <i>y</i> = (1/2)<i>x</i>² có đồ thị (<i>P</i>).</p>
+  <ol>
+    <li>a) Vẽ đồ thị (<i>P</i>) trên mặt phẳng tọa độ <i>Oxy</i>.</li>
+    <li>b) Tìm tọa độ điểm <i>A</i> ∈ (<i>P</i>) có hoành độ <i>x</i> = −2 và các điểm <i>B</i> ∈ (<i>P</i>) có tung độ <i>y</i> = 8.</li>
+  </ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d3m1')">👁️ Xem lời giải Bài 1</button>
+  <div class="answer-panel" id="d3m1">
+    <p><strong>a)</strong> Bảng giá trị: <i>x</i> ∈ {−4; −2; 0; 2; 4} ⇒ <i>y</i> ∈ {8; 2; 0; 2; 8}. Parabol mở lên trên, đỉnh <i>O</i>(0; 0).</p>
+    <p><strong>b)</strong> Với <i>x</i> = −2 ⇒ <i>y</i> = 2 ⇒ <strong><i>A</i>(−2; 2)</strong>.<br/>Với <i>y</i> = 8 ⇒ (1/2)<i>x</i>² = 8 ⇔ <i>x</i>² = 16 ⇔ <i>x</i> = ±4 ⇒ <strong><i>B</i>₁(4; 8)</strong> và <strong><i>B</i>₂(−4; 8)</strong>.</p>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+  <p>Cho phương trình <i>x</i>² − 6<i>x</i> + 4 = 0.</p>
+  <ol>
+    <li>a) Chứng minh phương trình có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂.</li>
+    <li>b) Không giải phương trình, tính <i>M</i> = <i>x</i>₁² + <i>x</i>₂².</li>
+  </ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d3m2')">👁️ Xem lời giải Bài 2</button>
+  <div class="answer-panel" id="d3m2">
+    <p><strong>a)</strong> <i>a</i> = 1 ≠ 0, Δ = (−6)² − 4·1·4 = 36 − 16 = 20 &gt; 0 ⇒ PT có 2 nghiệm phân biệt.</p>
+    <p><strong>b)</strong> Theo Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 6, <i>x</i>₁<i>x</i>₂ = 4.<br/><i>M</i> = (<i>x</i>₁ + <i>x</i>₂)² − 2<i>x</i>₁<i>x</i>₂ = 6² − 2·4 = 36 − 8 = <strong>28</strong>.</p>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Xác suất thực tế</h3>
+    <p>Gieo ngẫu nhiên 1 con xúc xắc cân đối 6 mặt một lần. Tính xác suất xuất hiện mặt:</p>
+    <ol><li>a) Có số chấm chẵn.</li><li>b) Có số chấm lớn hơn 4.</li></ol>
+    <button class="answer-toggle" onclick="toggleAnswer('d3m3')">👁️ Xem lời giải Bài 3</button>
+    <div class="answer-panel" id="d3m3">
+      <p>Không gian mẫu: {1; 2; 3; 4; 5; 6} (6 kết quả đồng khả năng).<br/>
+      <strong>a)</strong> Số chẵn {2; 4; 6} ⇒ <i>P</i> = 3/6 = <strong>0,5</strong> (50%).<br/>
+      <strong>b)</strong> Lớn hơn 4 {5; 6} ⇒ <i>P</i> = 2/6 = <strong>1/3</strong> (≈ 33,3%).</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Lập biểu thức thực tế</h3>
+    <p>Gói Internet cơ bản giá <strong>180.000đ/tháng</strong> (gồm 50 GB đầu). Mỗi GB vượt mức tính <strong>3.000đ/GB</strong>.</p>
+    <ol><li>a) Lập biểu thức <i>C(x)</i> cho <i>x</i> GB sử dụng (<i>x</i> &gt; 50).</li><li>b) Tháng này gia đình trả 255.000đ. Hỏi đã dùng bao nhiêu GB?</li></ol>
+    <button class="answer-toggle" onclick="toggleAnswer('d3m4')">👁️ Xem lời giải Bài 4</button>
+    <div class="answer-panel" id="d3m4">
+      <p><strong>a)</strong> <i>C(x)</i> = 180.000 + 3.000(<i>x</i> − 50) = <strong>3.000<i>x</i> + 30.000</strong> (đồng).</p>
+      <p><strong>b)</strong> 3.000<i>x</i> + 30.000 = 255.000 ⇔ 3.000<i>x</i> = 225.000 ⇔ <strong><i>x</i> = 75 GB</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Hình học thực tế</h3>
+    <p>Một mảnh vườn hình chữ nhật dài <strong>18 m</strong>, rộng <strong>12 m</strong>. Người ta làm lối đi rộng <strong>1 m</strong> chạy xung quanh phía trong mép vườn. Tính diện tích phần đất còn lại để trồng hoa.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d3m5')">👁️ Xem lời giải Bài 5</button>
+    <div class="answer-panel" id="d3m5">
+      <p>Chiều dài phần trồng hoa: 18 − 2·1 = 16 m. Chiều rộng: 12 − 2·1 = 10 m.<br/>Diện tích: <i>S</i> = 16 × 10 = <strong>160 m²</strong>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Hệ phương trình thực tế</h3>
+    <p>Tổng số học sinh của hai lớp 9A và 9B là <strong>80 em</strong>. Biết lớp 9A nhiều hơn lớp 9B là <strong>4 em</strong>. Tính số học sinh mỗi lớp.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d3m6')">👁️ Xem lời giải Bài 6</button>
+    <div class="answer-panel" id="d3m6">
+      <p>Gọi số HS 9A là <i>x</i>, 9B là <i>y</i> (<i>x, y</i> ∈ ℕ*).<br/>Hệ PT: <i>x + y</i> = 80 và <i>x − y</i> = 4 ⇒ 2<i>x</i> = 84 ⇒ <strong><i>x</i> = 42</strong> (9A), <strong><i>y</i> = 38</strong> (9B).</p>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý)</h3>
+  <p>Cho đường tròn (<i>O; R</i>) và dây <i>BC</i> không đi qua <i>O</i>. Kẻ <i>OH</i> ⊥ <i>BC</i> tại <i>H</i>, tia <i>OH</i> cắt tiếp tuyến tại <i>B</i> của (<i>O</i>) ở điểm <i>A</i>.</p>
+  <ol>
+    <li>a) Chứng minh <i>H</i> là trung điểm <i>BC</i> và <i>AC</i> là tiếp tuyến của (<i>O</i>).</li>
+    <li>b) Chứng minh 4 điểm <i>O, B, A, C</i> cùng thuộc một đường tròn đường kính <i>OA</i>.</li>
+    <li>c) Cho <i>R</i> = 5 cm và <i>BC</i> = 8 cm. Tính độ dài <i>OH</i>, <i>OA</i> và <i>AB</i>.</li>
+  </ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d3m7')">👁️ Xem lời giải Bài 7</button>
+  <div class="answer-panel" id="d3m7">
+    <p><strong>a)</strong> Vì <i>OH</i> ⊥ <i>BC</i> tại <i>H</i> (đường kính vuông góc dây cung) nên <i>H</i> là trung điểm <i>BC</i>. Suy ra <i>OA</i> là đường trung trực của <i>BC</i> ⇒ <i>AB = AC</i>. Lại có <i>OB = OC = R</i>, <i>OA</i> chung ⇒ △<i>OAB</i> = △<i>OAC</i> (c-c-c) ⇒ ∠<i>OCA</i> = ∠<i>OBA</i> = 90° ⇒ <i>AC</i> là tiếp tuyến của (<i>O</i>).</p>
+    <p><strong>b)</strong> ∠<i>OBA</i> = ∠<i>OCA</i> = 90° nên <i>B, C</i> cùng nhìn <i>OA</i> dưới góc vuông ⇒ 4 điểm <i>O, B, A, C</i> thuộc đường tròn đường kính <i>OA</i>.</p>
+    <p><strong>c)</strong> <i>BH</i> = <i>BC</i>/2 = 4 cm ⇒ <i>OH</i> = √(5² − 4²) = <strong>3 cm</strong>.<br/>Trong △<i>OBA</i> vuông tại <i>B</i>, đường cao <i>BH</i>: <i>OB</i>² = <i>OH · OA</i> ⇒ <i>OA</i> = 25/3 cm (≈ 8,33 cm).<br/><i>AB</i> = √(<i>OA</i>² − <i>OB</i>²) = √(625/9 − 225/9) = √(400/9) = <strong>20/3 cm</strong> (≈ 6,67 cm).</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de03-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 03 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 179 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Tiếng chổi tre sớm mai
+Phố còn say giấc trong sương mỏng,
+Tiếng chổi tre xào xạc đầu đường.
+Chiếc áo cam phản quang lặng lẽ,
+Gom hết lá vàng còn đọng giọt sương.
+
+Chẳng ai nhớ tên người quét rác,
+Chỉ thấy ban mai sạch bóng lối đi.
+Bàn tay ấm giữ từng góc phố,
+Cho bình yên nở giữa những sớm mai.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và đối tượng được ngợi ca trong đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Tìm <strong>từ tượng thanh</strong> trong khổ thơ thứ nhất và nêu tác dụng gợi âm thanh của từ đó.</li>
+    <li>(0,75đ) Hình ảnh <em>“Chiếc áo cam phản quang lặng lẽ”</em> giúp em cảm nhận điều gì về người lao động quét rác sớm mai?</li>
+    <li>(0,75đ) Từ đoạn thơ, em rút ra bài học gì về cách đối xử với những công việc thầm lặng quanh mình? (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết một đoạn văn (khoảng 200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput3" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('3')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum3" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint3" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d3v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d3v1">
+    <ul>
+      <li><strong>1a:</strong> Thể thơ bảy/tám chữ linh hoạt; đối tượng: cô/chú công nhân vệ sinh môi trường (người quét rác sớm mai).</li>
+      <li><strong>1b (Tiếng Việt):</strong> Từ tượng thanh: <strong>“xào xạc”</strong> → mô phỏng chân thực tiếng chổi tre quét lá trong sương sớm, gợi sự cần mẫn và nhịp sống yên bình đầu ngày.</li>
+      <li><strong>1c:</strong> Sự lặng lẽ, bền bỉ, góp phần giữ vẻ đẹp và sự sạch sẽ cho phố thị khi mọi người còn ngủ.</li>
+      <li><strong>Câu 2 (2,0đ):</strong> 1 đoạn văn duy nhất (~200 chữ), kết hợp chủ đề tri ân người lao động thầm lặng + nghệ thuật (từ tượng thanh “xào xạc”, hình ảnh giàu tương phản “áo cam” – “sương mỏng”) + hiệu quả thẩm mĩ.</li>
+    </ul>
+  </div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu văn bản thông tin &amp; Bài văn NLXH</h3>
+  <div class="passage"><strong>Giấc ngủ và trí nhớ của học sinh mùa thi</strong><br/>Nhiều nghiên cứu khoa học cho thấy giấc ngủ đóng vai trò như “bộ sạc” giúp não bộ sắp xếp và ghi nhớ kiến thức đã học trong ngày. Học sinh trung học cần ngủ trung bình khoảng 8 đến 9 giờ mỗi đêm để giữ sự tập trung và tâm trạng ổn định. Tuy nhiên, vào mùa ôn thi, không ít em thức quá khuya để học dồn hoặc lướt điện thoại trước giờ ngủ, khiến sáng hôm sau uể oải, dễ quên công thức và giảm khả năng xử lí bài tập. Ngủ đủ giấc kết hợp kế hoạch ôn tập đều đặn chính là cách học thông minh và bền vững nhất.<br/>
+    <span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span>
+  </div>
+  <p><strong>Câu 1 (1,0 điểm):</strong></p>
+  <ol>
+    <li>(0,5đ) Theo văn bản, học sinh trung học cần ngủ trung bình bao nhiêu giờ mỗi đêm?</li>
+    <li>(0,5đ) Nêu hai hậu quả khi học sinh thức quá khuya hoặc lướt điện thoại trước giờ ngủ.</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận xã hội đề xuất những <strong>giải pháp khả thi</strong> giúp học sinh duy trì giấc ngủ đủ và sức khoẻ tốt trong giai đoạn ôn thi vào lớp 10.</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d3v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d3v2">
+    <p><strong>Câu 1:</strong> (a) Khoảng 8 đến 9 giờ mỗi đêm. (b) Sáng hôm sau uể oải, dễ quên công thức, giảm khả năng xử lí bài tập (nêu 2/3 ý).</p>
+    <p style="margin-top:6px;"><strong>Câu 2 (4,0đ):</strong> Giải pháp theo 3 tầng: <em>Cá nhân</em> (lập lịch học ban ngày, dừng màn hình trước khi ngủ 30–45 phút, đi ngủ trước 22h30) → <em>Gia đình</em> (nhắc nhở nhẹ nhàng, tạo không gian yên tĩnh, bữa tối đủ chất) → <em>Nhà trường</em> (giao bài tập vừa sức, lồng ghép kỹ năng quản lí thời gian).</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de03-anh" style="display:none;">
+          <div id="engRoot3"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 03: <span id="engScore3" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(3)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(3)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 04 -->
+      <section class="view" id="view-de04">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de04','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de04','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de04','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('04')">✅ Đánh dấu xong Đề 04</button>
+        </div>
+        <div class="sub-pane" id="de04-toan">
+<div class="section-head">
+  <h2>Đề số 04 · Môn Toán (120 phút · 7 bài)</h2>
+  <span class="section-tag">10,0 điểm · Chuẩn thi thật</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho (<i>P</i>): <i>y</i> = −<i>x</i>² và đường thẳng (<i>d</i>): <i>y</i> = 2<i>x</i> − 3.</p>
+  <ol><li>a) Vẽ đồ thị (<i>P</i>) trên hệ trục <i>Oxy</i>.</li><li>b) Tìm tọa độ giao điểm của (<i>P</i>) và (<i>d</i>) bằng phép tính.</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d4m1')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d4m1">
+    <p><strong>a)</strong> Bảng giá trị: <i>x</i> ∈ {−2; −1; 0; 1; 2} ⇒ <i>y</i> ∈ {−4; −1; 0; −1; −4}.</p>
+    <p><strong>b)</strong> Phương trình hoành độ giao điểm: −<i>x</i>² = 2<i>x</i> − 3 ⇔ <i>x</i>² + 2<i>x</i> − 3 = 0 ⇔ (<i>x</i> − 1)(<i>x</i> + 3) = 0 ⇒ <i>x</i> = 1 (<i>y</i> = −1) hoặc <i>x</i> = −3 (<i>y</i> = −9).<br/>Vậy hai giao điểm là <strong>(1; −1)</strong> và <strong>(−3; −9)</strong>.</p>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+  <p>Cho phương trình 2<i>x</i>² − 5<i>x</i> + 1 = 0.</p>
+  <ol><li>a) Chứng minh phương trình có hai nghiệm phân biệt <i>x</i>₁, <i>x</i>₂.</li><li>b) Tính <i>A</i> = <i>x</i>₁(<i>x</i>₁ − 2) + <i>x</i>₂(<i>x</i>₂ − 2).</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d4m2')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d4m2">
+    <p><strong>a)</strong> <i>a</i> = 2 ≠ 0, Δ = (−5)² − 4·2·1 = 25 − 8 = 17 &gt; 0 ⇒ có 2 nghiệm phân biệt.</p>
+    <p><strong>b)</strong> Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 5/2, <i>x</i>₁<i>x</i>₂ = 1/2.<br/><i>A</i> = (<i>x</i>₁² + <i>x</i>₂²) − 2(<i>x</i>₁ + <i>x</i>₂) = (<i>x</i>₁ + <i>x</i>₂)² − 2<i>x</i>₁<i>x</i>₂ − 2(<i>x</i>₁ + <i>x</i>₂) = 25/4 − 1 − 5 = <strong>1/4</strong> (0,25).</p>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Thống kê &amp; Xác suất</h3>
+    <p>Khảo sát điểm kiểm tra Toán của 40 học sinh: có 10 em đạt điểm 8, 12 em đạt điểm 9, 6 em đạt điểm 10, còn lại dưới 8. Chọn ngẫu nhiên 1 học sinh, tính xác suất em đó đạt <strong>từ 8 điểm trở lên</strong>.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d4m3')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d4m3">
+      <p>Số HS đạt từ 8 trở lên: 10 + 12 + 6 = 28 em.<br/>Xác suất: <i>P</i> = 28/40 = 7/10 = <strong>0,7</strong> (70%).</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Lãi suất tiết kiệm thực tế</h3>
+    <p>Bác Hoa gửi tiết kiệm <strong>100 triệu đồng</strong> kỳ hạn 1 năm với lãi suất <strong><i>r</i>%/năm</strong>.</p>
+    <ol><li>a) Viết biểu thức <i>S(r)</i> biểu thị tổng tiền cả gốc và lãi sau 1 năm (triệu đồng).</li><li>b) Sau 1 năm bác nhận được 105,5 triệu đồng. Hỏi lãi suất <i>r</i> là bao nhiêu?</li></ol>
+    <button class="answer-toggle" onclick="toggleAnswer('d4m4')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d4m4">
+      <p><strong>a)</strong> <i>S(r)</i> = 100(1 + <i>r</i>/100) = <strong>100 + <i>r</i></strong> (triệu đồng).</p>
+      <p><strong>b)</strong> 100 + <i>r</i> = 105,5 ⇒ <strong><i>r</i> = 5,5%/năm</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Hình học thực tế (Hình nón)</h3>
+    <p>Một chiếc nón lá có dạng hình nón bán kính đáy <i>R</i> = 20 cm, đường sinh <i>l</i> = 30 cm. Tính diện tích lá cần dùng để lợp xung quanh nón (π ≈ 3,14).</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d4m5')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d4m5">
+      <p><i>S</i><sub>xq</sub> = π<i>Rl</i> = 3,14 × 20 × 30 = <strong>1.884 cm²</strong>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Hệ PT chuyển động / mua sắm</h3>
+    <p>Một đoàn xe chở hàng gồm 12 chiếc (loại 5 tấn và loại 8 tấn), chở đúng <strong>72 tấn hàng</strong> mỗi chuyến (đủ tải). Hỏi mỗi loại có bao nhiêu xe?</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d4m6')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d4m6">
+      <p>Hệ PT: <i>x + y</i> = 12 và 5<i>x</i> + 8<i>y</i> = 72 ⇒ 5<i>x</i> + 8(12 − <i>x</i>) = 72 ⇒ 3<i>x</i> = 24 ⇒ <strong><i>x</i> = 8 xe (5 tấn)</strong>, <strong><i>y</i> = 4 xe (8 tấn)</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý)</h3>
+  <p>Cho nửa đường tròn (<i>O; R</i>) đường kính <i>AB</i>. Điểm <i>M</i> thuộc nửa đường tròn (<i>M</i> khác <i>A, B</i>; <i>MA</i> &lt; <i>MB</i>). Tiếp tuyến tại <i>A</i> và <i>B</i> cắt tiếp tuyến tại <i>M</i> lần lượt ở <i>C</i> và <i>D</i>.</p>
+  <ol><li>a) Chứng minh 4 điểm <i>A, C, M, O</i> cùng thuộc một đường tròn.</li><li>b) Chứng minh ∠<i>COD</i> = 90° và <i>AC · BD = R</i>².</li><li>c) Cho <i>R</i> = 6 cm, <i>AC</i> = 4 cm. Tính <i>BD</i> và <i>CD</i>.</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d4m7')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d4m7">
+    <p><strong>a)</strong> ∠<i>CAO</i> = ∠<i>CMO</i> = 90° ⇒ 4 điểm <i>A, C, M, O</i> thuộc đường tròn đường kính <i>CO</i>.</p>
+    <p><strong>b)</strong> <i>OC, OD</i> là phân giác của hai góc kề bù ∠<i>AOM</i> và ∠<i>BOM</i> ⇒ ∠<i>COD</i> = 90°. Áp dụng hệ thức lượng trong △<i>COD</i> vuông tại <i>O</i>, đường cao <i>OM</i>: <i>CM · DM = OM</i>² = <i>R</i>², mà <i>CM = AC, DM = BD</i> ⇒ <strong><i>AC · BD = R</i>²</strong>.</p>
+    <p><strong>c)</strong> <i>BD</i> = <i>R</i>²/<i>AC</i> = 36/4 = <strong>9 cm</strong>. Do đó <i>CD = CM + DM = AC + BD</i> = 4 + 9 = <strong>13 cm</strong>.</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de04-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 04 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 154 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Cơn mưa chiều tháng Sáu
+Bầu trời sà xuống mái ngói nâu,
+Mưa gõ nhịp đều trên hiên cửa.
+Sài Gòn dịu lại sau cơn nắng,
+Hương đất bốc lên ấm đến lạ.
+
+Người giao hàng khoác vội áo mưa,
+Mắt vẫn sáng nhìn đèn xanh ngã tư.
+Cuộc đời chẳng thiếu ngày giông gió,
+Chỉ cần lòng mình đừng tắt lửa.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và chủ đề chính của đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Xác định <strong>nghĩa hàm ẩn</strong> của câu thơ <em>“Chỉ cần lòng mình đừng tắt lửa”</em>.</li>
+    <li>(0,75đ) Phân tích một hình ảnh thơ đặc sắc khiến em ấn tượng nhất.</li>
+    <li>(0,75đ) Rút ra thông điệp ý nghĩa cho bản thân từ đoạn thơ (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết đoạn văn (~200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput4" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('4')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum4" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint4" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d4v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d4v1"><p><strong>Câu Tiếng Việt:</strong> Nghĩa hàm ẩn: Dù gặp khó khăn, thử thách trong cuộc sống, mỗi người hãy giữ vững niềm tin, nhiệt huyết và nghị lực vươn lên.</p><p style="margin-top:4px;"><strong>Đoạn 200 chữ:</strong> 1 đoạn duy nhất, đủ chủ đề + nghệ thuật + hiệu quả thẩm mĩ.</p></div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu &amp; Bài văn NLXH (4,0 điểm)</h3>
+  <div class="passage">Trong thời đại thông tin trôi nhanh, thói quen đọc chậm giúp học sinh rèn khả năng phân tích và ghi nhớ sâu. Khác với việc lướt tiêu đề ngắn chỉ trong vài giây, đọc trọn một bài viết có cấu trúc buộc não bộ phải liên kết dữ kiện, đặt câu hỏi phản biện và phân biệt sự thật với cảm xúc. Nhiều giáo viên nhận thấy học sinh thường xuyên đọc sách hoặc báo khoa học có vốn từ phong phú và viết bài nghị luận thuyết phục hơn hẳn.<br/><span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (1,0 điểm):</strong> Xác định vấn đề chính và một hệ quả/lợi ích được nêu trực tiếp trong văn bản.</p>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận về một vấn đề cần giải quyết: làm thế nào để học sinh hình thành thói quen <strong>đọc chậm, hiểu sâu</strong> giữa thời đại mạng xã hội?</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d4v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d4v2"><p><strong>Gợi ý NLXH:</strong> Cá nhân: dành 15–20 phút/ngày đọc sách giấy, ghi chú ý chính. Gia đình: góc sách nhỏ, cùng đọc cuối tuần. Nhà trường: tiết đọc thư viện, chấm điểm tóm tắt cảm nhận thay vì chỉ trắc nghiệm.</p></div>
+</div></div>
+        <div class="sub-pane" id="de04-anh" style="display:none;">
+          <div id="engRoot4"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 04: <span id="engScore4" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(4)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(4)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 05 -->
+      <section class="view" id="view-de05">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de05','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de05','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de05','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('05')">✅ Đánh dấu xong Đề 05</button>
+        </div>
+        <div class="sub-pane" id="de05-toan">
+<div class="section-head">
+  <h2>Đề số 05 · Môn Toán (120 phút · 7 bài)</h2>
+  <span class="section-tag">10,0 điểm · Chuẩn thi thật</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho (<i>P</i>): <i>y</i> = (1/2)<i>x</i>² và (<i>d</i>): <i>y</i> = <i>x</i> + 4.</p>
+  <ol><li>a) Vẽ (<i>P</i>).</li><li>b) Tìm tọa độ giao điểm của (<i>P</i>) và (<i>d</i>).</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d5m1')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d5m1">
+    <p><strong>b)</strong> (1/2)<i>x</i>² = <i>x</i> + 4 ⇔ <i>x</i>² − 2<i>x</i> − 8 = 0 ⇔ (<i>x</i> − 4)(<i>x</i> + 2) = 0 ⇒ <i>x</i> = 4 (<i>y</i> = 8) hoặc <i>x</i> = −2 (<i>y</i> = 2).<br/>Giao điểm: <strong>(4; 8)</strong> và <strong>(−2; 2)</strong>.</p>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+  <p>Cho phương trình <i>x</i>² − 3<i>x</i> − 5 = 0. Chứng minh có 2 nghiệm phân biệt và tính <i>B</i> = <i>x</i>₁²<i>x</i>₂ + <i>x</i>₁<i>x</i>₂².</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d5m2')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d5m2">
+    <p>Δ = (−3)² − 4·1·(−5) = 29 &gt; 0 ⇒ có 2 nghiệm phân biệt. Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 3, <i>x</i>₁<i>x</i>₂ = −5.<br/><i>B</i> = <i>x</i>₁<i>x</i>₂(<i>x</i>₁ + <i>x</i>₂) = (−5)·3 = <strong>−15</strong>.</p>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Xác suất thực tế</h3>
+    <p>Chọn ngẫu nhiên 1 số tự nhiên có 1 chữ số lớn hơn 0 (từ 1 đến 9). Tính xác suất chọn được <strong>số nguyên tố</strong>.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d5m3')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d5m3">
+      <p>Các số nguyên tố từ 1 đến 9: {2; 3; 5; 7} (4 số). Xác suất: <i>P</i> = <strong>4/9</strong> (≈ 44,4%).</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Giảm giá kép thực tế</h3>
+    <p>Một chiếc ba lô niêm yết <strong>500.000đ</strong>. Cửa hàng giảm giá 20% đợt 1, sau đó khách có thẻ thành viên được giảm thêm <strong>10% trên giá đã giảm</strong>.</p>
+    <ol><li>a) Viết công thức tính giá cuối <i>G(x)</i> khi giảm <i>x</i>% đợt 2 trên giá đợt 1.</li><li>b) Khách có thẻ phải trả bao nhiêu tiền?</li></ol>
+    <button class="answer-toggle" onclick="toggleAnswer('d5m4')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d5m4">
+      <p>Giá sau đợt 1: 500.000 × 0,8 = 400.000đ.<br/><strong>a)</strong> <i>G(x)</i> = 400.000(1 − <i>x</i>/100) = <strong>400.000 − 4.000<i>x</i></strong> (đồng).<br/><strong>b)</strong> Với <i>x</i> = 10: <i>G</i> = <strong>360.000đ</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Hình học thực tế (Hình cầu)</h3>
+    <p>Một quả bóng đá dạng hình cầu có bán kính <i>R</i> = 10 cm. Tính diện tích da (diện tích mặt cầu) và thể tích không khí bên trong (π ≈ 3,14).</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d5m5')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d5m5">
+      <p><i>S</i> = 4π<i>R</i>² = 4·3,14·100 = <strong>1.256 cm²</strong>.<br/><i>V</i> = (4/3)π<i>R</i>³ ≈ <strong>4.186,7 cm³</strong>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Hệ PT năng suất thực tế</h3>
+    <p>Hai vòi nước cùng chảy vào bể cạn thì đầy sau 6 giờ. Biết vòi thứ nhất chảy 1 mình nhanh hơn? Dạng gọn: Mua 2 quyển sách và 3 cây bút hết 115.000đ; mua 1 quyển sách và 3 cây bút hết 65.000đ. Tính giá mỗi quyển sách, cây bút.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d5m6')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d5m6">
+      <p>Trừ hai phương trình: 1 quyển sách = 115.000 − 65.000 = <strong>50.000đ</strong>.<br/>Suy ra 3 cây bút = 65.000 − 50.000 = 15.000 ⇒ 1 cây bút = <strong>5.000đ</strong>.</p>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý)</h3>
+  <p>Cho tam giác <i>ABC</i> vuông tại <i>A</i> (<i>AB</i> = 6 cm, <i>AC</i> = 8 cm), đường cao <i>AH</i>. Đường tròn tâm <i>O</i> đường kính <i>AH</i> cắt <i>AB, AC</i> lần lượt tại <i>M, N</i>.</p>
+  <ol><li>a) Chứng minh tứ giác <i>AMHN</i> là hình chữ nhật.</li><li>b) Chứng minh <i>AM · AB = AN · AC</i>.</li><li>c) Tính độ dài <i>BC</i>, <i>AH</i> và <i>MN</i>.</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d5m7')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d5m7">
+    <p><strong>a)</strong> ∠<i>AMH</i> = ∠<i>ANH</i> = 90° (góc nội tiếp chắn nửa đường tròn đường kính <i>AH</i>) và ∠<i>MAN</i> = 90° ⇒ <i>AMHN</i> là hình chữ nhật.</p>
+    <p><strong>b)</strong> Hệ thức lượng: <i>AM · AB = AH</i>² và <i>AN · AC = AH</i>² ⇒ <strong><i>AM · AB = AN · AC</i></strong>.</p>
+    <p><strong>c)</strong> <i>BC</i> = √(6² + 8²) = <strong>10 cm</strong>. <i>AH = (AB · AC)/BC</i> = 48/10 = <strong>4,8 cm</strong>. Do <i>AMHN</i> là hình chữ nhật nên <i>MN = AH</i> = <strong>4,8 cm</strong>.</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de05-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 05 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 142 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Trang thư tay năm cũ
+Ngăn bàn cũ giữ phong thư giấy mỏng,
+Nét chữ nghiêng còn thơm mùi mực xanh.
+Thời gian chạy như dòng sông rất vội,
+Nhưng yêu thương thì ở lại trong tim.
+
+Không cần vội gửi hàng trăm tin nhắn,
+Đôi khi chỉ cần một dòng hỏi thăm.
+Để mai nhớ về ngày còn cắp sách,
+Vẫn ấm lòng vì những chữ chân thành.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và chủ đề chính của đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Xác định <strong>biện pháp tu từ so sánh</strong> trong khổ thơ thứ nhất và nêu tác dụng.</li>
+    <li>(0,75đ) Phân tích một hình ảnh thơ đặc sắc khiến em ấn tượng nhất.</li>
+    <li>(0,75đ) Rút ra thông điệp ý nghĩa cho bản thân từ đoạn thơ (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết đoạn văn (~200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput5" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('5')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum5" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint5" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d5v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d5v1"><p><strong>Câu Tiếng Việt:</strong> So sánh: “Thời gian chạy như dòng sông rất vội” → gợi cảm nhận trực quan về sự trôi qua nhanh chóng, không dừng lại của thời gian, nhắc ta trân trọng hiện tại.</p><p style="margin-top:4px;"><strong>Đoạn 200 chữ:</strong> 1 đoạn duy nhất, đủ chủ đề + nghệ thuật + hiệu quả thẩm mĩ.</p></div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu &amp; Bài văn NLXH (4,0 điểm)</h3>
+  <div class="passage">Tự học là chìa khoá giúp học sinh vững vàng khi bước lên bậc THPT. Người biết tự học không chỉ chờ thầy cô giải mẫu mà chủ động lập câu hỏi, tìm hiểu vì sao công thức đúng và tự sửa lỗi sai sau mỗi bài kiểm tra. Kĩ năng này càng quan trọng hơn khi khối lượng kiến thức lớp 10 nhiều và yêu cầu tư duy độc lập cao hơn.<br/><span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (1,0 điểm):</strong> Xác định vấn đề chính và một hệ quả/lợi ích được nêu trực tiếp trong văn bản.</p>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Trình bày ý kiến (đồng tình hay phản đối) về quan điểm: <em>“Trong thời đại điện thoại thông minh, những lời hỏi thăm chân thành bằng thư tay vẫn có giá trị đặc biệt.”</em></p>
+  <button class="answer-toggle" onclick="toggleAnswer('d5v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d5v2"><p><strong>Gợi ý NLXH:</strong> Mở bài nêu rõ đồng tình → Giá trị cảm xúc, sự đầu tư thời gian, lưu giữ kỉ niệm → Dẫn chứng thư gửi cha mẹ/thầy cô → Phản biện: không phủ nhận tiện ích tin nhắn nhanh → Kết bài cân bằng.</p></div>
+</div></div>
+        <div class="sub-pane" id="de05-anh" style="display:none;">
+          <div id="engRoot5"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 05: <span id="engScore5" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(5)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(5)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 06 -->
+      <section class="view" id="view-de06">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de06','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de06','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de06','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('06')">✅ Đánh dấu xong Đề 06</button>
+        </div>
+        <div class="sub-pane" id="de06-toan">
+<div class="section-head">
+  <h2>Đề số 06 · Môn Toán (120 phút · 7 bài)</h2>
+  <span class="section-tag">10,0 điểm · Chuẩn thi thật</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho (<i>P</i>): <i>y</i> = −(1/4)<i>x</i>². Vẽ (<i>P</i>) và tìm điểm <i>K</i> thuộc (<i>P</i>) có tung độ bằng −9.</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d6m1')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d6m1"><p>−(1/4)<i>x</i>² = −9 ⇔ <i>x</i>² = 36 ⇔ <i>x</i> = ±6 ⇒ <strong><i>K</i>₁(6; −9)</strong> và <strong><i>K</i>₂(−6; −9)</strong>.</p></div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+  <p>Cho phương trình <i>x</i>² − 7<i>x</i> + 6 = 0? Dùng <i>x</i>² − 5<i>x</i> − 3 = 0: chứng minh có 2 nghiệm phân biệt và tính <i>C</i> = (<i>x</i>₁ − <i>x</i>₂)².</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d6m2')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d6m2"><p>Δ = (−5)² − 4·1·(−3) = 37 &gt; 0. Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 5, <i>x</i>₁<i>x</i>₂ = −3.<br/><i>C</i> = (<i>x</i>₁ + <i>x</i>₂)² − 4<i>x</i>₁<i>x</i>₂ = 25 − 4(−3) = <strong>37</strong>.</p></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Xác suất thực tế</h3>
+    <p>Một lớp có 18 học sinh nam và 22 học sinh nữ. Chọn ngẫu nhiên 1 học sinh làm lớp trưởng. Tính xác suất chọn được học sinh nữ.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d6m3')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d6m3"><p>Tổng sĩ số: 40. <i>P</i>(nữ) = 22/40 = 11/20 = <strong>0,55</strong> (55%).</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Lập biểu thức thực tế</h3>
+    <p>Thuê sân bóng đá mini: 2 giờ đầu giá <strong>200.000đ/giờ</strong>, từ giờ thứ 3 trở đi giảm còn <strong>150.000đ/giờ</strong>. Viết <i>F(t)</i> cho <i>t</i> &gt; 2 giờ và tính tiền thuê 4 giờ.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d6m4')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d6m4"><p><i>F(t)</i> = 400.000 + 150.000(<i>t</i> − 2) = <strong>150.000<i>t</i> + 100.000</strong>. Với <i>t</i> = 4: <strong>700.000đ</strong>.</p></div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Lượng giác thực tế (Góc nâng)</h3>
+    <p>Một cột cờ đứng thẳng tạo bóng dài <strong>6 m</strong> trên mặt đất. Tia nắng tạo với mặt đất góc <strong>60°</strong>. Tính chiều cao cột cờ (làm tròn 1 chữ số thập phân, √3 ≈ 1,73).</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d6m5')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d6m5"><p><i>h</i> = 6 · tan 60° = 6√3 ≈ 6 · 1,73 = <strong>10,4 m</strong>.</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Bất phương trình thực tế</h3>
+    <p>Mỗi tuần Nam để dành <strong>35.000đ</strong> để mua đôi giày thể thao giá <strong>490.000đ</strong>. Hỏi Nam cần tối thiểu bao nhiêu tuần?</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d6m6')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d6m6"><p>35.000<i>x</i> ≥ 490.000 ⇔ <i>x</i> ≥ <strong>14 tuần</strong>.</p></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý)</h3>
+  <p>Cho tam giác <i>ABC</i> nhọn nội tiếp (<i>O; R</i>), đường cao <i>AD</i> cắt (<i>O</i>) tại <i>K</i>. Vẽ đường kính <i>AE</i>.</p>
+  <ol><li>a) Chứng minh <i>BE ⊥ AB</i> và <i>EC ⊥ AC</i>.</li><li>b) Chứng minh △<i>ABD</i> ∽ △<i>AEC</i> và <i>AB · AC = AD · 2R</i>.</li><li>c) Cho <i>AB</i> = 6 cm, <i>AC</i> = 8 cm, <i>AD</i> = 4,8 cm. Tính bán kính <i>R</i> của (<i>O</i>).</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d6m7')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d6m7">
+    <p><strong>a)</strong> ∠<i>ABE</i> = ∠<i>ACE</i> = 90° (góc nội tiếp chắn nửa đường tròn đường kính <i>AE</i>).</p>
+    <p><strong>b)</strong> ∠<i>ADB</i> = ∠<i>ACE</i> = 90° và ∠<i>ABD</i> = ∠<i>AEC</i> (cùng chắn cung <i>AC</i>) ⇒ △<i>ABD</i> ∽ △<i>AEC</i> (g-g) ⇒ <i>AB/AE = AD/AC</i> ⇒ <strong><i>AB · AC = AD · 2R</i></strong>.</p>
+    <p><strong>c)</strong> 2<i>R</i> = (6 · 8)/4,8 = 10 cm ⇒ <strong><i>R</i> = 5 cm</strong>.</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de06-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 06 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 129 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Gánh hàng rong trưa nắng
+Trưa đứng bóng giữa đường phố rộng,
+Tiếng rao quen vang dưới tán me.
+Đôi quang gánh nghiêng theo nhịp bước,
+Nụ cười hiền xua dịu nắng hè.
+
+Mồ hôi thấm trên khăn sờn cũ,
+Vẫn dặn con ráng học nên người.
+Có những ước mơ thật bình dị,
+Nằm gọn trong đôi gánh trưa đời.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và chủ đề chính của đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Tìm một <strong>câu cảm hoặc cụm từ giàu hình ảnh biểu cảm</strong> và nêu tác dụng của hình ảnh <em>“Đôi quang gánh nghiêng theo nhịp bước”</em>.</li>
+    <li>(0,75đ) Phân tích một hình ảnh thơ đặc sắc khiến em ấn tượng nhất.</li>
+    <li>(0,75đ) Rút ra thông điệp ý nghĩa cho bản thân từ đoạn thơ (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết đoạn văn (~200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput6" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('6')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum6" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint6" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d6v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d6v1"><p><strong>Câu Tiếng Việt:</strong> Hình ảnh gợi sự tảo tần, vất vả nhọc nhằn nhưng bền bỉ, nhịp nhàng của người mẹ lao động giữa trưa nắng.</p><p style="margin-top:4px;"><strong>Đoạn 200 chữ:</strong> 1 đoạn duy nhất, đủ chủ đề + nghệ thuật + hiệu quả thẩm mĩ.</p></div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu &amp; Bài văn NLXH (4,0 điểm)</h3>
+  <div class="passage">Làm việc nhóm là kỹ năng thiết yếu trong học tập hiện đại. Khi biết lắng nghe và phân công công việc rõ ràng, cả nhóm sẽ hoàn thành dự án nhanh hơn và hạn chế mâu thuẫn. Tuy nhiên, nếu một vài thành viên ỷ lại hoặc chỉ tranh luận mà không tôn trọng ý kiến khác biệt, kết quả chung sẽ bị ảnh hưởng rõ rệt.<br/><span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (1,0 điểm):</strong> Xác định vấn đề chính và một hệ quả/lợi ích được nêu trực tiếp trong văn bản.</p>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận đề xuất giải pháp giúp <strong>làm việc nhóm trong lớp học hiệu quả</strong>, tránh tình trạng ỷ lại vào một vài bạn giỏi.</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d6v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d6v2"><p><strong>Gợi ý NLXH:</strong> Phân vai rõ ràng (nhóm trưởng, thư ký, thuyết trình, tổng hợp) + bảng chấm điểm đóng góp cá nhân + quy tắc lắng nghe 1 người nói.</p></div>
+</div></div>
+        <div class="sub-pane" id="de06-anh" style="display:none;">
+          <div id="engRoot6"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 06: <span id="engScore6" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(6)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(6)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 07 -->
+      <section class="view" id="view-de07">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de07','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de07','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de07','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('07')">✅ Đánh dấu xong Đề 07</button>
+        </div>
+        <div class="sub-pane" id="de07-toan">
+<div class="section-head">
+  <h2>Đề số 07 · Môn Toán (120 phút · 7 bài)</h2>
+  <span class="section-tag">10,0 điểm · Nâng cao</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho (<i>P</i>): <i>y</i> = <i>x</i>² và (<i>d</i>): <i>y</i> = 2<i>x</i> + 3. Tìm giao điểm và tính diện tích tam giác <i>OAB</i> (với <i>A, B</i> là hai giao điểm).</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d7m1')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d7m1"><p><i>x</i>² − 2<i>x</i> − 3 = 0 ⇒ <i>A</i>(−1; 1), <i>B</i>(3; 9). Đường (<i>d</i>) cắt <i>Oy</i> tại <i>C</i>(0; 3).<br/><i>S</i><sub>△OAB</sub> = <i>S</i><sub>△OAC</sub> + <i>S</i><sub>△OBC</sub> = (1/2)·3·1 + (1/2)·3·3 = <strong>6 (đvdt)</strong>.</p></div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai có tham số <i>m</i></h3>
+  <p>Cho PT <i>x</i>² − 2<i>x</i> + <i>m</i> = 0. Tìm <i>m</i> để PT có 2 nghiệm phân biệt thỏa <i>x</i>₁² + <i>x</i>₂² = 10.</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d7m2')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d7m2"><p>Δ' = 1 − <i>m</i> &gt; 0 ⇔ <i>m</i> &lt; 1.<br/>Vi-ét: <i>x</i>₁ + <i>x</i>₂ = 2, <i>x</i>₁<i>x</i>₂ = <i>m</i>. Ta có (<i>x</i>₁ + <i>x</i>₂)² − 2<i>x</i>₁<i>x</i>₂ = 10 ⇒ 4 − 2<i>m</i> = 10 ⇒ <strong><i>m</i> = −3</strong> (nhận vì −3 &lt; 1).</p></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Xác suất tổ hợp nhẹ</h3>
+    <p>Tung đồng thời 2 đồng xu cân đối. Tính xác suất để xuất hiện <strong>đúng 1 mặt sấp</strong>.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d7m3')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d7m3"><p>Không gian mẫu {SS, SN, NS, NN} (4 kết quả). Đúng 1 mặt sấp: {SN, NS} ⇒ <i>P</i> = 2/4 = <strong>0,5</strong>.</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Lập biểu thức tối ưu</h3>
+    <p>Một rạp chiếu phim bán giá 60.000đ/vé thì có 200 khách. Cứ tăng giá 5.000đ thì giảm 10 khách. Viết doanh thu <i>R(x)</i> khi tăng <i>x</i> lần 5.000đ và tìm <i>x</i> để doanh thu đạt lớn nhất.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d7m4')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d7m4"><p><i>R(x)</i> = (60 + 5<i>x</i>)(200 − 10<i>x</i>) = −50<i>x</i>² + 400<i>x</i> + 12.000 (nghìn đồng).<br/>Đạt max tại <i>x</i> = −<i>b</i>/(2<i>a</i>) = −400/(−100) = <strong>4</strong> (tức giá 80.000đ/vé, doanh thu 12,8 triệu đồng).</p></div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Hình học thực tế (Thùng trụ)</h3>
+    <p>Một bể nước hình trụ có bán kính <i>R</i> = 1 m, cao <i>h</i> = 2 m. Hiện bể đang chứa 3/4 thể tích. Tính số lít nước cần bơm thêm để đầy bể (π ≈ 3,14).</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d7m5')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d7m5"><p><i>V</i> = 3,14·1²·2 = 6,28 m³ = 6.280 L. Cần thêm 1/4 bể: 6.280/4 = <strong>1.570 lít</strong>.</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Hệ PT nâng nhẹ</h3>
+    <p>Một ô tô đi từ A đến B cách nhau 120 km. Lượt về đi với vận tốc lớn hơn lượt đi 10 km/h nên thời gian về ít hơn thời gian đi 36 phút (0,6 giờ). Tính vận tốc lượt đi.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d7m6')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d7m6"><p>120/<i>v</i> − 120/(<i>v</i> + 10) = 0,6 ⇒ <i>v</i>(<i>v</i> + 10) = 2000 ⇒ <i>v</i>² + 10<i>v</i> − 2000 = 0 ⇒ <strong><i>v</i> = 40 km/h</strong> (nhận <i>v</i> &gt; 0).</p></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (3 ý phân hoá)</h3>
+  <p>Cho tam giác <i>ABC</i> nhọn nội tiếp (<i>O; R</i>), trực tâm <i>H</i>, đường cao <i>AD, BE, CF</i>. Đường kính <i>AK</i>.</p>
+  <ol><li>a) Chứng minh tứ giác <i>AFHE</i> nội tiếp.</li><li>b) Chứng minh tứ giác <i>BHCK</i> là hình bình hành.</li><li>c) Gọi <i>M</i> là trung điểm <i>BC</i>. Chứng minh <i>H, M, K</i> thẳng hàng và <i>AH = 2OM</i>.</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d7m7')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d7m7">
+    <p><strong>a)</strong> ∠<i>AFH</i> + ∠<i>AEH</i> = 90° + 90° = 180° ⇒ <i>AFHE</i> nội tiếp đường tròn đường kính <i>AH</i>.</p>
+    <p><strong>b)</strong> <i>BH</i> ⊥ <i>AC</i> và <i>KC</i> ⊥ <i>AC</i> (∠<i>ACK</i> = 90°) ⇒ <i>BH</i> ∥ <i>CK</i>. Tương tự <i>CH</i> ∥ <i>BK</i> ⇒ <i>BHCK</i> là hình bình hành.</p>
+    <p><strong>c)</strong> Hai đường chéo hình bình hành <i>BHCK</i> cắt nhau tại trung điểm mỗi đường nên <i>H, M, K</i> thẳng hàng. Trong △<i>AHK</i>, <i>O</i> là trung điểm <i>AK</i>, <i>M</i> là trung điểm <i>HK</i> ⇒ <i>OM</i> là đường trung bình ⇒ <strong><i>AH = 2OM</i></strong>.</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de07-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 07 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 147 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Dấu lặng trên phím đàn
+Bản nhạc hay không chỉ có nốt cao,
+Còn những quãng ngừng rất khẽ, rất sâu.
+Tuổi trẻ đôi khi sợ mình chậm lại,
+Sợ bạn bè bỏ xa phía trước sau.
+
+Nhưng giữa đêm dài, dừng lại một chút,
+Nghe nhịp tim mình gọi tên ước mơ.
+Khoảng lặng hôm nay là đà bật mới,
+Cho ngày mai vút bay đến bất ngờ.
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và chủ đề chính của đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Chỉ ra <strong>phép đối lập</strong> trong khổ thơ đầu và nêu hiệu quả thẩm mĩ.</li>
+    <li>(0,75đ) Phân tích một hình ảnh thơ đặc sắc khiến em ấn tượng nhất.</li>
+    <li>(0,75đ) Rút ra thông điệp ý nghĩa cho bản thân từ đoạn thơ (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết đoạn văn (~200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput7" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('7')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum7" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint7" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d7v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d7v1"><p><strong>Câu Tiếng Việt:</strong> Đối lập giữa “nốt cao” (vẻ rực rỡ, thành công) và “quãng ngừng rất khẽ, rất sâu” (sự nghỉ ngơi, suy ngẫm) → làm nổi bật giá trị cân bằng của cuộc sống.</p><p style="margin-top:4px;"><strong>Đoạn 200 chữ:</strong> 1 đoạn duy nhất, đủ chủ đề + nghệ thuật + hiệu quả thẩm mĩ.</p></div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu &amp; Bài văn NLXH (4,0 điểm)</h3>
+  <div class="passage">Áp lực thành tích có thể tạo động lực ngắn hạn, nhưng khi vượt quá giới hạn lại trở thành rào cản tâm lý nghiêm trọng. Nhiều học sinh lo âu không phải vì lười học mà vì sợ làm người lớn thất vọng. Một môi trường giáo dục lành mạnh cần khuyến khích sự tiến bộ so với chính mình ngày hôm qua, thay vì so sánh cứng nhắc mọi học sinh theo cùng một khuôn mẫu.<br/><span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (1,0 điểm):</strong> Xác định vấn đề chính và một hệ quả/lợi ích được nêu trực tiếp trong văn bản.</p>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận về một vấn đề đời sống: em nghĩ gì về quan niệm <em>“Điểm số cao là thước đo duy nhất của sự thành công ở tuổi học trò”</em>?</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d7v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d7v2"><p><strong>Gợi ý NLXH:</strong> Phản đối sự tuyệt đối hoá điểm số → Điểm số đo kiến thức ở thời điểm thi, nhưng thành công còn cần tư duy, nhân cách, sức bền, kỹ năng sống → Nêu giải pháp cân bằng học tập & trải nghiệm.</p></div>
+</div></div>
+        <div class="sub-pane" id="de07-anh" style="display:none;">
+          <div id="engRoot7"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 07: <span id="engScore7" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(7)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(7)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐỀ 08 -->
+      <section class="view" id="view-de08">
+        <div class="sub-tabs">
+          <button class="sub-btn active" onclick="showSub('de08','toan',this)">📐 Toán (7 bài)</button>
+          <button class="sub-btn" onclick="showSub('de08','van',this)">📖 Ngữ văn (2 phần)</button>
+          <button class="sub-btn" onclick="showSub('de08','anh',this)">🇬🇧 Tiếng Anh (40 câu)</button>
+          <button class="btn" style="margin-left:auto;" onclick="markDone('08')">✅ Đánh dấu xong Đề 08</button>
+        </div>
+        <div class="sub-pane" id="de08-toan">
+<div class="section-head">
+  <h2>Đề số 08 · Môn Toán (Tổng duyệt · 120 phút)</h2>
+  <span class="section-tag">10,0 điểm · Về đích</span>
+</div>
+<div class="card">
+  <h3>Bài 1 (1,5 điểm) — Hàm số <i>y = ax</i>²</h3>
+  <p>Cho (<i>P</i>): <i>y</i> = (1/2)<i>x</i>² và đường thẳng (<i>d</i>): <i>y</i> = −<i>x</i> + 4. Tìm tọa độ giao điểm của (<i>P</i>) và (<i>d</i>).</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d8m1')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d8m1"><p><i>x</i>² + 2<i>x</i> − 8 = 0 ⇔ (<i>x</i> + 4)(<i>x</i> − 2) = 0 ⇒ <strong>(2; 2)</strong> và <strong>(−4; 8)</strong>.</p></div>
+</div>
+<div class="card">
+  <h3>Bài 2 (1,0 điểm) — Phương trình bậc hai &amp; Vi-ét</h3>
+  <p>Cho PT <i>x</i>² − 8<i>x</i> + 5 = 0. Chứng minh PT có 2 nghiệm phân biệt dương và tính <i>T</i> = √<i>x</i>₁ + √<i>x</i>₂.</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d8m2')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d8m2"><p>Δ = 64 − 20 = 44 &gt; 0, <i>S</i> = 8 &gt; 0, <i>P</i> = 5 &gt; 0 ⇒ 2 nghiệm dương.<br/><i>T</i>² = <i>x</i>₁ + <i>x</i>₂ + 2√(<i>x</i>₁<i>x</i>₂) = 8 + 2√5 ⇒ <strong><i>T</i> = √(8 + 2√5)</strong>.</p></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 3 (1,0 điểm) — Xác suất thực tế</h3>
+    <p>Một hộp có 30 phiếu bốc thăm trúng thưởng: 3 giải Nhất, 7 giải Nhì, 20 phiếu chúc may mắn. Tính xác suất bốc được phiếu có thưởng.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d8m3')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d8m3"><p>Số phiếu có thưởng: 3 + 7 = 10 ⇒ <i>P</i> = 10/30 = <strong>1/3</strong> (≈ 33,3%).</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 4 (1,5 điểm) — Điện năng tiêu thụ thực tế</h3>
+    <p>Một hộ dùng điều hoà 1,5 kW mỗi ngày 4 giờ. Tính số kWh điện tiêu thụ trong 30 ngày và tiền điện (biết giá bình quân 2.500đ/kWh).</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d8m4')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d8m4"><p>Điện năng: 1,5 × 4 × 30 = <strong>180 kWh</strong>. Tiền điện: 180 × 2.500 = <strong>450.000đ</strong>.</p></div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h3>Bài 5 (1,0 điểm) — Hình học thực tế</h3>
+    <p>Một cái xô hình trụ có đường kính đáy 40 cm (<i>R</i> = 20 cm), cao 50 cm. Hỏi xô đựng được tối đa bao nhiêu lít nước (π ≈ 3,14)?</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d8m5')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d8m5"><p><i>V</i> = 3,14 × 20² × 50 = 62.800 cm³ = <strong>62,8 lít</strong>.</p></div>
+  </div>
+  <div class="card">
+    <h3>Bài 6 (1,0 điểm) — Hệ PT thực tế</h3>
+    <p>Hai lớp 9A, 9B quyên góp được <strong>250 quyển sách</strong>. Nếu lớp 9A góp thêm 20 quyển thì số sách 9A gấp đôi 9B. Tính số sách ban đầu mỗi lớp.</p>
+    <button class="answer-toggle" onclick="toggleAnswer('d8m6')">👁️ Xem lời giải</button>
+    <div class="answer-panel" id="d8m6"><p><i>x + y</i> = 240 và <i>x</i> + 20 = 2<i>y</i> ⇒ 3<i>y</i> = 270 ⇒ <strong><i>y</i> = 90 (9B)</strong>, <strong><i>x</i> = 160 (9A)</strong>.</p></div>
+  </div>
+</div>
+<div class="card">
+  <h3>Bài 7 (3,0 điểm) — Hình học phẳng (Tổng duyệt 3 ý)</h3>
+  <p>Cho đường tròn (<i>O; R</i>), điểm <i>A</i> ngoài (<i>O</i>) với <i>OA = 2R</i>. Vẽ hai tiếp tuyến <i>AB, AC</i> và cát tuyến <i>ADE</i> không đi qua <i>O</i> (<i>D</i> nằm giữa <i>A</i> và <i>E</i>).</p>
+  <ol><li>a) Chứng minh 4 điểm <i>A, B, O, C</i> cùng thuộc một đường tròn và <i>OA ⊥ BC</i> tại <i>H</i>.</li><li>b) Chứng minh <i>AB</i>² = <i>AD · AE</i> và tứ giác <i>OHDE</i> nội tiếp.</li><li>c) Tính độ dài cung nhỏ <i>BC</i> và diện tích hình quạt <i>OBC</i> theo <i>R</i>.</li></ol>
+  <button class="answer-toggle" onclick="toggleAnswer('d8m7')">👁️ Xem lời giải</button>
+  <div class="answer-panel" id="d8m7">
+    <p><strong>a)</strong> ∠<i>ABO</i> = ∠<i>ACO</i> = 90° ⇒ 4 điểm thuộc đường tròn đường kính <i>OA</i>; <i>OA</i> là trung trực <i>BC</i> nên <i>OA ⊥ BC</i>.</p>
+    <p><strong>b)</strong> △<i>ABD</i> ∽ △<i>AEB</i> (g-g) ⇒ <i>AB</i>² = <i>AD · AE</i>. Mà <i>AB</i>² = <i>AH · AO</i> ⇒ <i>AD · AE = AH · AO</i> ⇒ △<i>AHD</i> ∽ △<i>AEO</i> ⇒ ∠<i>AHD</i> = ∠<i>AEO</i> ⇒ <i>OHDE</i> nội tiếp.</p>
+    <p><strong>c)</strong> cos∠<i>AOB</i> = <i>OB/OA</i> = 1/2 ⇒ ∠<i>AOB</i> = 60° ⇒ ∠<i>BOC</i> = 120°.<br/>Độ dài cung nhỏ <i>BC</i>: <i>l</i> = (π<i>R</i>·120)/180 = <strong>2π<i>R</i>/3</strong>.<br/>Diện tích quạt <i>OBC</i>: <i>S</i> = (π<i>R</i>²·120)/360 = <strong>π<i>R</i>²/3</strong>.</p>
+  </div>
+</div>
+</div>
+        <div class="sub-pane" id="de08-van" style="display:none;">
+<div class="section-head">
+  <h2>Đề số 08 · Môn Ngữ văn (120 phút)</h2>
+  <span class="section-tag">Tổng ngữ liệu: 140 chữ (≤ 1.300 chữ)</span>
+</div>
+<div class="card">
+  <h3>PHẦN 1 (5,0 điểm) — Đọc hiểu văn bản văn học &amp; Đoạn văn 200 chữ</h3>
+  <div class="passage poem">Tuổi mười lăm đứng trước mùa thi
+Chín năm qua nằm trong trang vở cũ,
+Những chiều tan trường nắng đổ sân gạch.
+Bảng phấn xanh giờ sắp thành kỉ niệm,
+Tiếng trống trường gọi một chặng đường xanh.
+
+Tuổi mười lăm biết lo và biết ước,
+Biết thương cha mẹ lặng lẽ sau lưng.
+Cầm bút lên, hít một hơi thật nhẹ,
+Bình tĩnh bước vào cánh cửa mùa xuân!
+<span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (3,0 điểm):</strong></p>
+  <ol>
+    <li>(0,75đ) Xác định thể thơ và chủ đề chính của đoạn thơ.</li>
+    <li>(0,75đ) <em>[Câu Tiếng Việt · CV 14084]</em> Chỉ ra <strong>điệp từ</strong> trong khổ thơ thứ hai và nêu tác dụng.</li>
+    <li>(0,75đ) Phân tích một hình ảnh thơ đặc sắc khiến em ấn tượng nhất.</li>
+    <li>(0,75đ) Rút ra thông điệp ý nghĩa cho bản thân từ đoạn thơ (3–5 câu).</li>
+  </ol>
+  <p style="margin-top:8px;"><strong>Câu 2 (2,0 điểm):</strong> Viết đoạn văn (~200 chữ) phân tích nội dung chủ đề, đặc sắc nghệ thuật và hiệu quả thẩm mĩ của đoạn thơ trên.</p>
+  <div class="wc-box">
+    <textarea id="wcInput8" placeholder="Luyện viết đoạn văn ~200 chữ tại đây..." oninput="updateWC('8')"></textarea>
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-top:4px;">
+      <span>Số chữ: <strong id="wcNum8" style="color:var(--gold);">0</strong></span>
+      <span id="wcHint8" style="color:var(--chalk-muted);">Mục tiêu: 180 – 230 chữ (1 đoạn duy nhất)</span>
+    </div>
+  </div>
+  <button class="answer-toggle" onclick="toggleAnswer('d8v1')">👁️ Xem gợi ý chấm Phần 1</button>
+  <div class="answer-panel" id="d8v1"><p><strong>Câu Tiếng Việt:</strong> Điệp từ “biết” (lặp lại 3 lần: biết lo, biết ước, biết thương) → nhấn mạnh sự trưởng thành rõ rệt về nhận thức và tình cảm của tuổi mười lăm.</p><p style="margin-top:4px;"><strong>Đoạn 200 chữ:</strong> 1 đoạn duy nhất, đủ chủ đề + nghệ thuật + hiệu quả thẩm mĩ.</p></div>
+</div>
+<div class="card">
+  <h3>PHẦN 2 (5,0 điểm) — Đọc hiểu &amp; Bài văn NLXH (4,0 điểm)</h3>
+  <div class="passage">Thành công trong kỳ thi tuyển sinh lớp 10 không chỉ đến từ kiến thức mà còn từ bản lĩnh phòng thi. Đọc kỹ đề trong 5 phút đầu, làm câu dễ chắc điểm trước, phân bổ thời gian khoa học và kiểm tra lại đáp số trước khi nộp bài là những thói quen đơn giản nhưng giúp thí sinh giữ trọn 0,5 đến 1,5 điểm quý giá.<br/><span style="font-size:0.82rem; color:#c2d4c8;">(Ngữ liệu minh hoạ biên soạn theo cấu trúc ôn tập)</span></div>
+  <p><strong>Câu 1 (1,0 điểm):</strong> Xác định vấn đề chính và một hệ quả/lợi ích được nêu trực tiếp trong văn bản.</p>
+  <p style="margin-top:8px;"><strong>Câu 2 (4,0 điểm):</strong> Viết bài văn nghị luận xã hội: <em>Hành trang quan trọng nhất của tuổi mười lăm trước ngưỡng cửa lớp 10</em> (trình bày giải pháp tự rèn luyện bản lĩnh và tinh thần tích cực).</p>
+  <button class="answer-toggle" onclick="toggleAnswer('d8v2')">👁️ Xem gợi ý chấm Phần 2</button>
+  <div class="answer-panel" id="d8v2"><p><strong>Gợi ý NLXH:</strong> Kiến thức nền + Kỉ luật tự học + Sức khoẻ/giấc ngủ + Tâm thế bình tĩnh, biết ơn gia đình.</p></div>
+</div></div>
+        <div class="sub-pane" id="de08-anh" style="display:none;">
+          <div id="engRoot8"></div>
+          <div class="score-bar">
+            <strong>Điểm Tiếng Anh Đề 08: <span id="engScore8" style="color:var(--gold);">Chưa chấm</span></strong>
+            <div style="display:flex; gap:8px;">
+              <button class="btn gold" onclick="gradeEng(8)">✅ Chấm điểm</button>
+              <button class="btn" onclick="renderEng(8)">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SỔ TAY LỖI SAI -->
+      <section class="view" id="view-notebook">
+        <div class="section-head">
+          <h2>📓 Sổ tay lỗi sai &amp; Ghi chú cá nhân</h2>
+          <span class="section-tag">Tự động lưu trên máy</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>📐 Lỗi hay nhầm môn Toán</h3>
+            <textarea class="note-input" id="noteToan" placeholder="Ví dụ: Luôn kiểm tra Δ ≥ 0 trước khi dùng Vi-ét..." oninput="saveNotes()"></textarea>
+          </div>
+          <div class="card">
+            <h3>📖 Lỗi hay nhầm môn Ngữ văn</h3>
+            <textarea class="note-input" id="noteVan" placeholder="Ví dụ: Đoạn 200 chữ không được xuống dòng..." oninput="saveNotes()"></textarea>
+          </div>
+          <div class="card" style="grid-column: 1 / -1;">
+            <h3>🇬🇧 Từ vựng / Word form / Ngữ pháp Tiếng Anh hay sai</h3>
+            <textarea class="note-input" id="noteAnh" placeholder="Ví dụ: safe → unsafe (phủ định), efficient → efficiently (trạng từ)..." oninput="saveNotes()"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-cta">
+      <div class="footer-brand">
+        <svg width="46" height="46" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="27" fill="#16382b" stroke="#f4c542" stroke-width="3"/><text x="30" y="36" text-anchor="middle" fill="#f4c542" font-family="Segoe UI, sans-serif" font-size="20" font-weight="900">XH</text></svg>
+        <div><h3>Xuân Hoà Website</h3><p><strong>KHƠI NGUỒN TRI THỨC</strong> · Hưng Thuận · Lớp 9.15 · Trường THCS Tân Bình</p></div>
+      </div>
+      <div class="footer-badge">Chuẩn CT GDPT 2018 · Bộ GD&amp;ĐT</div>
+    </footer>
+  </main>
+
+  <script>
+    // Countdown to June 1, 2027
+    (function(){
+      const diff = Math.max(0, Math.ceil((new Date('2027-06-01T00:00:00+07:00').getTime() - Date.now()) / 86400000));
+      document.getElementById('cdDays').textContent = String(diff);
+    })();
+
+    // Timer
+    let timerMinutes = 120, timeLeft = 7200, timerId = null;
+    function fmtTime(s){ const m=Math.floor(s/60), sc=s%60; return String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0'); }
+    function setTimer(min){ pauseTimer(); timerMinutes=min; timeLeft=min*60; document.getElementById('timerDisplay').textContent=fmtTime(timeLeft); }
+    function pauseTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } document.getElementById('timerToggle').textContent='▶ Bắt đầu'; }
+    function toggleTimer(){
+      if(timerId){ pauseTimer(); return; }
+      document.getElementById('timerToggle').textContent='⏸ Tạm dừng';
+      timerId=setInterval(()=>{ if(timeLeft>0){ timeLeft--; document.getElementById('timerDisplay').textContent=fmtTime(timeLeft); } else { pauseTimer(); alert('⏰ Hết giờ làm bài!'); } },1000);
+    }
+    function resetTimer(){ setTimer(timerMinutes); }
+
+    // View & Sub-tab switching
+    function showView(v){
+      stopSpeech();
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
+      document.querySelectorAll('.view').forEach(p=>p.classList.toggle('active', p.id==='view-'+v));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function showSub(de, sub, btn){
+      btn.parentElement.querySelectorAll('.sub-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ['toan','van','anh'].forEach(s=>{ document.getElementById(de+'-'+s).style.display=(s===sub?'block':'none'); });
+    }
+    function toggleAnswer(id){ const el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+
+    // Word counter
+    function updateWC(num){
+      const v=document.getElementById('wcInput'+num).value.trim();
+      const c=v?v.split(/\s+/).filter(Boolean).length:0;
+      document.getElementById('wcNum'+num).textContent=c;
+      const h=document.getElementById('wcHint'+num);
+      h.textContent=c===0?'Mục tiêu: 180 – 230 chữ':c<180?`Nên thêm ~${180-c} chữ`:c<=230?'✅ Dung lượng chuẩn!':`Nên rút ~${c-230} chữ`;
+      h.style.color=c===0?'#c2d4c8':c<180?'#fbbf24':c<=230?'#4ade80':'#fb7185';
+    }
+
+    // TTS
+    let isReading=false;
+    function stopSpeech(){ if('speechSynthesis' in window) window.speechSynthesis.cancel(); isReading=false; const b=document.getElementById('btnRead'); b.textContent='🔊 Đọc bài'; b.classList.remove('active'); }
+    function toggleSpeech(){
+      if(!('speechSynthesis' in window)) return;
+      if(isReading){ stopSpeech(); return; }
+      const act=document.querySelector('.view.active');
+      const u=new SpeechSynthesisUtterance((act?act.innerText:'').replace(/\s+/g,' ').trim().slice(0,3200));
+      u.lang='vi-VN'; u.rate=0.92; u.pitch=0.96; u.onend=stopSpeech; u.onerror=stopSpeech;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+      isReading=true; const b=document.getElementById('btnRead'); b.textContent='⏹️ Dừng đọc'; b.classList.add('active');
+    }
+
+    // Exam Catalog + localStorage progress
+    const CATALOG = [
+      { id:'01', title:'Đề số 01', level:'Chuẩn thi thật', ready:true, view:'de01', desc:'Văn: Bàn tay mẹ & AI · Toán: Hệ PT · Anh: Không gian xanh' },
+      { id:'02', title:'Đề số 02', level:'Nền chắc', ready:true, view:'de02', desc:'Văn: Xe đạp của cha & Thói quen · Toán: BPT · Anh: Tiết kiệm nước' },
+      { id:'03', title:'Đề số 03', level:'Nền chắc', ready:true, view:'de03', desc:'Văn: Chổi tre & Giấc ngủ · Toán: Xúc xắc & HCN · Anh: Gia đình' },
+      { id:'04', title:'Đề số 04', level:'Chuẩn thi thật', ready:true, view:'de04', desc:'Văn: Mưa Sài Gòn & Đọc chậm · Toán: Lãi suất & Hình nón · Anh: Giao thông xanh' },
+      { id:'05', title:'Đề số 05', level:'Chuẩn thi thật', ready:true, view:'de05', desc:'Văn: Thư tay & Tự học · Toán: Giảm giá & Hình cầu · Anh: Du lịch bền vững' },
+      { id:'06', title:'Đề số 06', level:'Chuẩn thi thật', ready:true, view:'de06', desc:'Văn: Mẹ bán hàng rong & Làm việc nhóm · Toán: Góc nâng & Tỉ số · Anh: Công nghệ học tập' },
+      { id:'07', title:'Đề số 07', level:'Nâng cao', ready:true, view:'de07', desc:'Văn: Phản biện áp lực thành tích · Toán: Tham số m & Bài 7 phân hoá · Anh: Nâng cao' },
+      { id:'08', title:'Đề số 08', level:'Tổng duyệt', ready:true, view:'de08', desc:'Tổng duyệt trước 01/06/2027 · Văn: Tuổi 15 & Khát vọng · Toán & Anh chuẩn phòng thi' }
+    ];
+
+    function getState(){ try{ return JSON.parse(localStorage.getItem('xh_kho_de_2027')||'{}'); }catch(e){ return {}; } }
+    function setState(st){ try{ localStorage.setItem('xh_kho_de_2027', JSON.stringify(st)); }catch(e){} }
+
+    function renderCatalog(){
+      const st=getState(), done=st.done||{}, scores=st.scores||{};
+      let doneCount=0;
+      const html=CATALOG.map(it=>{
+        if(done[it.id]) doneCount++;
+        const sc=scores[it.id]!==undefined?` · Anh: ${scores[it.id]}/10đ`:'';
+        return `<div class="exam-card ${it.ready?'ready':''}">
+          <span class="status-pill ${it.ready?'status-ready':'status-soon'}">${it.ready?(done[it.id]?'✅ Đã xong':'Sẵn sàng'):'Chờ bổ sung'}</span>
+          <h3>${it.title} · ${it.level}</h3>
+          <p style="font-size:0.83rem; color:var(--muted);">${it.desc}${sc}</p>
+          ${it.ready?`<button class="btn gold" style="margin-top:auto;" onclick="showView('${it.view}')">Vào làm đề →</button>`:`<button class="btn" style="margin-top:auto;" onclick="copyPrompt('${it.id}','${it.level}')">📋 Copy lệnh soạn Đề ${it.id}</button>`}
+        </div>`;
+      }).join('');
+      document.getElementById('examGrid').innerHTML=html;
+      document.getElementById('progressSummary').textContent=`Sẵn sàng: 8/8 · Đã hoàn thành: ${doneCount}/8`;
+    }
+
+    function markDone(id){
+      const st=getState(); st.done=st.done||{}; st.done[id]=!st.done[id]; setState(st); renderCatalog();
+      alert(st.done[id]?`🎉 Đã đánh dấu hoàn thành Đề số ${id}!`:`Đã bỏ đánh dấu Đề số ${id}.`);
+    }
+
+    function copyPrompt(id, level){
+      const txt=`Soạn thêm Đề số ${id} (mức ${level}) không trùng các đề trước, chuẩn CV 14084/SGDĐT-QLCL để tích hợp vào Kho Đề Lớp 10 TP.HCM 2027.`;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>alert('Đã copy câu lệnh soạn Đề '+id+'! Dán vào chat để mình làm ngay nhé.'));
+      else prompt('Copy câu lệnh này:', txt);
+    }
+
+    // Notebook
+    function saveNotes(){
+      const st=getState();
+      st.notes={ toan:noteToan.value, van:noteVan.value, anh:noteAnh.value };
+      setState(st);
+    }
+    function loadNotes(){
+      const n=(getState().notes)||{};
+      noteToan.value=n.toan||''; noteVan.value=n.van||''; noteAnh.value=n.anh||'';
+    }
+
+    // English Quiz Data (Đề 01 & Đề 02)
+    const ENG_DATA = {
+      4: { mcq: [{"q": "1. Different pronunciation:", "o": ["<u>o</u>pen", "<u>o</u>ver", "c<u>o</u>me", "g<u>o</u>"], "a": 2, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["s<u>u</u>n", "c<u>u</u>p", "b<u>u</u>s", "p<u>u</u>t"], "a": 3}, {"q": "3. Different stress:", "o": ["develop", "remember", "tomorrow", "holiday"], "a": 3}, {"q": "4. Different stress:", "o": ["nature", "subway", "police", "campus"], "a": 2}, {"q": "5. Metro Line 1 helps reduce traffic ______ in Ho Chi Minh City.", "o": ["jam", "jams", "jamming", "jammed"], "a": 1, "sec": "Part 2 · Vocab, Grammar & Comm (Q5–16 · 3,0đ)"}, {"q": "6. She asked me ______ I could lend her a pen.", "o": ["what", "if", "where", "who"], "a": 1}, {"q": "7. We should cut ______ on plastic use every day.", "o": ["up", "down", "off", "in"], "a": 1}, {"q": "8. The girl ______ bike was stolen reported it to the police.", "o": ["who", "whom", "whose", "which"], "a": 2}, {"q": "9. They used to ______ to school on foot when they were young.", "o": ["go", "going", "went", "gone"], "a": 0}, {"q": "10. He arrived late ______ the heavy rain.", "o": ["because", "although", "because of", "despite"], "a": 2}, {"q": "11. This book is ______ interesting than the last one.", "o": ["much", "more", "most", "very"], "a": 1}, {"q": "12. By the time we got there, the bus ______.", "o": ["left", "has left", "had left", "leaves"], "a": 2}, {"q": "13. I suggest ______ an electric bus to the museum.", "o": ["take", "to take", "taking", "took"], "a": 2}, {"q": "14. Khoa: \"May I open the window?\" — Vy: \"______\"", "o": ["Go ahead.", "I didn't do it.", "Yes, I am.", "Good luck."], "a": 0}, {"q": "15. Sign: \"MAX SPEED 40\" tells drivers ______.", "o": ["to drive faster than 40", "not to exceed 40 km/h", "to stop immediately", "not to drive cars"], "a": 1}, {"q": "16. My phone battery ran ______ during the trip.", "o": ["out", "away", "over", "into"], "a": 0}, {"q": "17. (Cloze) Taking the bus is often cheaper ______ driving a car.", "o": ["than", "then", "as", "from"], "a": 0, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Public transport also helps keep the air ______ for everyone.", "o": ["clean", "cleanly", "cleanliness", "dirty"], "a": 0}, {"q": "19. (Cloze) Passengers can check arrival times easily ______ mobile apps.", "o": ["in", "on", "at", "by"], "a": 1}, {"q": "20. (Cloze) Always offer your seat ______ elderly people or pregnant women.", "o": ["for", "with", "to", "at"], "a": 2}, {"q": "21. (Cloze) Cities that invest in trains usually have less ______ noise.", "o": ["traffic", "music", "classroom", "water"], "a": 0}, {"q": "22. (Cloze) In the future, more buses will run on ______ energy.", "o": ["dirty", "electric", "plastic", "heavy"], "a": 1}, {"q": "23. [Reading] Urban metro systems move thousands of passengers every hour without producing direct exhaust fumes. Commuters save time by avoiding crowded intersections and can read or relax on the train. Although building metro lines requires high initial investment, the long-term benefits include cleaner air, lower accident rates, and more livable neighborhoods. What is the main advantage of metro systems?", "o": ["They produce more smoke", "They move many people cleanly and save time", "They are only for tourists", "They increase traffic jams"], "a": 1}, {"q": "24. [Reading] What can commuters do on the train?", "o": ["Drive cars", "Read or relax", "Build stations", "Stop intersections"], "a": 1}, {"q": "25. [Reading] What does building metro lines require at first?", "o": ["High initial investment", "Zero planning", "No workers", "Old bicycles"], "a": 0}, {"q": "26. [Reading] The word \"livable\" means ______.", "o": ["hard to stay in", "pleasant and good to live in", "very dangerous", "completely empty"], "a": 1}, {"q": "27. [Reading] Which long-term benefit is mentioned?", "o": ["More accidents", "Lower accident rates", "Dirtier streets", "Longer jams"], "a": 1}, {"q": "28. [Reading] Metro trains move passengers without direct ______.", "o": ["seats", "windows", "exhaust fumes", "tickets"], "a": 2}], wr: [{"q": "29. [Word form] Public transport is very ______ in big cities. (CONVENIENCE)", "a": ["convenient"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] They solved the problem ______. (QUICK)", "a": ["quickly"]}, {"q": "31. [Word form] We admire her ______ during the competition. (CONFIDENT)", "a": ["confidence"]}, {"q": "32. [Word form] Plastic waste causes serious ______ damage. (ENVIRONMENT)", "a": ["environmental"]}, {"q": "33. [Word form] The teacher gave a clear ______ of the formula. (EXPLAIN)", "a": ["explanation"]}, {"q": "34. [Word form] He felt ______ because he lost his keys. (ANNOY)", "a": ["annoyed"]}, {"q": "35. [Phrase] 2-word phrase (\"run ______\" = have none left): My laptop ______ of battery.", "a": ["ran out"]}, {"q": "36. [Phrase] 2-word phrase (\"pay ______\" = focus): Please ______ attention to the board.", "a": ["pay attention"]}, {"q": "37. [Rewrite] Despite the rain, they played football. → Although it ______", "a": ["rained, they played football", "rained, they played football.", "was raining, they played football", "was raining, they played football."]}, {"q": "38. [Rewrite] \"Where do you live?\" she asked him. → She asked him where ______", "a": ["he lived", "he lived."]}, {"q": "39. [Rewrite] Someone has repaired my bike. → My bike has ______", "a": ["been repaired", "been repaired."]}, {"q": "40. [Rewrite] It took me two hours to finish the test. → I spent ______", "a": ["two hours finishing the test", "two hours finishing the test."]}] },
+      5: { mcq: [{"q": "1. Different pronunciation:", "o": ["<u>g</u>ive", "<u>g</u>reen", "<u>g</u>arden", "<u>g</u>iant"], "a": 3, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["fl<u>y</u>", "sk<u>y</u>", "bab<u>y</u>", "tr<u>y</u>"], "a": 2}, {"q": "3. Different stress:", "o": ["tourism", "culture", "museum", "local"], "a": 2}, {"q": "4. Different stress:", "o": ["agree", "decide", "protect", "finish"], "a": 3}, {"q": "5. Ecotourism helps ______ local wildlife and culture.", "o": ["destroy", "protect", "forget", "ignore"], "a": 1, "sec": "Part 2 · Vocab, Grammar & Comm (Q5–16 · 3,0đ)"}, {"q": "6. She has never ______ to Da Lat before.", "o": ["be", "been", "was", "went"], "a": 1}, {"q": "7. This hotel is ______ expensive than the guesthouse.", "o": ["more", "most", "much", "as"], "a": 0}, {"q": "8. Wait here ______ I come back.", "o": ["until", "because", "although", "unless"], "a": 0}, {"q": "9. They promised ______ us photos from their trip.", "o": ["send", "sending", "to send", "sent"], "a": 2}, {"q": "10. We stayed at a resort ______ overlooks the sea.", "o": ["who", "whom", "where", "which"], "a": 3}, {"q": "11. Let's buy some ______ for our classmates.", "o": ["souvenirs", "homework", "traffic", "weather"], "a": 0}, {"q": "12. English ______ as a second language in many countries.", "o": ["speaks", "is spoken", "spoke", "speaking"], "a": 1}, {"q": "13. If I were you, I ______ a reusable bottle.", "o": ["bring", "will bring", "would bring", "brought"], "a": 2}, {"q": "14. Tuan: \"Have a great trip!\" — Mai: \"______\"", "o": ["Thanks a lot!", "Not at all.", "I disagree.", "See you yesterday."], "a": 0}, {"q": "15. Sign: \"EXIT ONLY\" means you ______ enter here.", "o": ["should", "can", "must not", "have to"], "a": 2}, {"q": "16. Don't forget to ______ off your shoes inside the temple.", "o": ["put", "take", "turn", "give"], "a": 1}, {"q": "17. (Cloze) Sustainable tourism encourages visitors to respect local ______.", "o": ["traditions", "pollution", "noise", "traffic"], "a": 0, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Travelers can buy handmade crafts directly ______ village families.", "o": ["to", "at", "from", "in"], "a": 2}, {"q": "19. (Cloze) This helps local communities earn a better ______.", "o": ["living", "live", "alive", "lived"], "a": 0}, {"q": "20. (Cloze) When visiting beaches, always take your ______ back with you.", "o": ["sand", "trash", "water", "sun"], "a": 1}, {"q": "21. (Cloze) Small choices make a big ______ to nature.", "o": ["difference", "different", "differently", "differ"], "a": 0}, {"q": "22. (Cloze) We should keep tourist spots clean ______ future generations.", "o": ["for", "by", "of", "about"], "a": 0}, {"q": "23. [Reading] Responsible travelers plan trips carefully to protect nature and support local people. Instead of wasting food or leaving plastic behind, they carry refillable bottles and choose homestays run by families. Learning a few polite phrases in the local language also shows respect. When travel benefits both visitors and hosts, tourism becomes truly meaningful. What do responsible travelers carry?", "o": ["Refillable bottles", "Single-use plastic", "Loud speakers", "Heavy stones"], "a": 0}, {"q": "24. [Reading] Where do they prefer to stay?", "o": ["Abandoned houses", "Family-run homestays", "Airports", "Factories"], "a": 1}, {"q": "25. [Reading] Learning a few polite local phrases shows ______.", "o": ["respect", "anger", "confusion", "hurry"], "a": 0}, {"q": "26. [Reading] The word \"meaningful\" means ______.", "o": ["useless", "important and valuable", "noisy", "boring"], "a": 1}, {"q": "27. [Reading] Who should benefit from tourism?", "o": ["Only visitors", "Only hotels", "Both visitors and hosts", "Nobody"], "a": 2}, {"q": "28. [Reading] Which action is NOT recommended?", "o": ["Respecting local people", "Saving food", "Leaving plastic behind", "Using family homestays"], "a": 2}], wr: [{"q": "29. [Word form] The guide gave us lots of useful ______. (INFORM)", "a": ["information"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] Ha Long Bay is famous for its ______ beauty. (NATURE)", "a": ["natural"]}, {"q": "31. [Word form] Tourists love the ______ of local people. (FRIEND)", "a": ["friendliness"]}, {"q": "32. [Word form] We arrived at the station ______. (EARLY)", "a": ["early"]}, {"q": "33. [Word form] The trip was completely ______! (FORGET)", "a": ["unforgettable"]}, {"q": "34. [Word form] Please drive ______ in the mountains. (CARE)", "a": ["carefully"]}, {"q": "35. [Phrase] 2-word phrase (\"look ______\" = search for): I am ______ my passport.", "a": ["looking for"]}, {"q": "36. [Phrase] 2-word phrase (\"according ______\"): ______ the map, the beach is nearby.", "a": ["according to"]}, {"q": "37. [Rewrite] I have never seen such a beautiful view. → This is the most ______", "a": ["beautiful view i have ever seen", "beautiful view i have ever seen."]}, {"q": "38. [Rewrite] \"Let's go by train,\" said Lan. → Lan suggested ______", "a": ["going by train", "going by train."]}, {"q": "39. [Rewrite] They built this bridge in 2010. → This bridge was ______", "a": ["built in 2010", "built in 2010."]}, {"q": "40. [Rewrite] Because of the fog, the flight was delayed. → Because it was ______", "a": ["foggy, the flight was delayed", "foggy, the flight was delayed."]}] },
+      6: { mcq: [{"q": "1. Different pronunciation:", "o": ["<u>c</u>ity", "<u>c</u>enter", "<u>c</u>inema", "<u>c</u>amera"], "a": 3, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["l<u>o</u>ve", "gl<u>o</u>ve", "m<u>o</u>ve", "ab<u>o</u>ve"], "a": 2}, {"q": "3. Different stress:", "o": ["library", "internet", "computer", "history"], "a": 2}, {"q": "4. Different stress:", "o": ["student", "digital", "online", "laptop"], "a": 2}, {"q": "5. Online classes help students learn ______ home.", "o": ["from", "on", "at", "in"], "a": 0, "sec": "Part 2 · Vocab, Grammar & Comm (Q5–16 · 3,0đ)"}, {"q": "6. You should ______ your password regularly.", "o": ["change", "changes", "changing", "changed"], "a": 0}, {"q": "7. He is proud ______ his daughter's exam results.", "o": ["at", "of", "in", "on"], "a": 1}, {"q": "8. While I ______ my homework, the power went out.", "o": ["did", "do", "was doing", "have done"], "a": 2}, {"q": "9. They didn't come ______ they were busy.", "o": ["so", "because", "but", "although"], "a": 1}, {"q": "10. She is the teacher ______ inspired me most.", "o": ["which", "who", "where", "whose"], "a": 1}, {"q": "11. Can you ______ down the music? It's too loud.", "o": ["turn", "put", "take", "look"], "a": 0}, {"q": "12. We wish we ______ speak English fluently.", "o": ["can", "could", "will", "may"], "a": 1}, {"q": "13. This app is designed to ______ students practice speaking.", "o": ["help", "helping", "helped", "helps"], "a": 0}, {"q": "14. Nam: \"I passed the mock test!\" — Lan: \"______\"", "o": ["Congratulations!", "Sorry to hear that.", "Never mind.", "What a pity!"], "a": 0}, {"q": "15. Sign: \"NO PHOTOS\" means you ______ take pictures here.", "o": ["can", "must", "must not", "should"], "a": 2}, {"q": "16. He speaks ______ quietly that I can't hear him.", "o": ["such", "too", "so", "very"], "a": 2}, {"q": "17. (Cloze) Technology makes studying more ______ for modern students.", "o": ["interest", "interesting", "interested", "interestingly"], "a": 1, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Educational videos can explain difficult ______ visually.", "o": ["topics", "cups", "shoes", "walls"], "a": 0}, {"q": "19. (Cloze) However, students should avoid ______ too much time on games.", "o": ["spend", "to spend", "spending", "spent"], "a": 2}, {"q": "20. (Cloze) Keeping phones in silent mode helps you stay ______.", "o": ["focus", "focused", "focusing", "unfocused"], "a": 1}, {"q": "21. (Cloze) Always double-check online facts ______ using them in essays.", "o": ["before", "after", "unless", "until"], "a": 0}, {"q": "22. (Cloze) Balance between study ______ rest leads to success.", "o": ["or", "but", "and", "so"], "a": 2}, {"q": "23. [Reading] Digital flashcards are popular among Grade 9 students preparing for exams. They let learners review vocabulary anywhere and repeat tricky words automatically. Still, experts advise pairing digital tools with handwritten notes because writing by hand activates deeper memory. Mixing both methods often gives the best test results. Why is handwriting still helpful?", "o": ["It wastes ink", "It activates deeper memory", "It removes vocabulary", "It replaces sleep"], "a": 1}, {"q": "24. [Reading] What do digital flashcards repeat automatically?", "o": ["Easy games", "Tricky words", "Long movies", "Old songs"], "a": 1}, {"q": "25. [Reading] What gives the best test results?", "o": ["Only digital tools", "Only sleeping", "Mixing digital flashcards and handwritten notes", "Skipping reviews"], "a": 2}, {"q": "26. [Reading] The word \"popular\" means ______.", "o": ["liked by many people", "hidden away", "very rare", "expensive"], "a": 0}, {"q": "27. [Reading] Who finds digital flashcards useful here?", "o": ["Bus drivers", "Grade 9 students", "Chefs", "Pilots"], "a": 1}, {"q": "28. [Reading] Where can learners review flashcards?", "o": ["Only underwater", "Anywhere", "Only at midnight", "Never at home"], "a": 1}], wr: [{"q": "29. [Word form] She learns new words very ______. (EASY)", "a": ["easily"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] Internet ______ is important for online classes. (CONNECT)", "a": ["connection"]}, {"q": "31. [Word form] That website provides ______ news. (RELY)", "a": ["reliable"]}, {"q": "32. [Word form] He is a ______ student who always finishes tasks. (RESPONSIBILITY)", "a": ["responsible"]}, {"q": "33. [Word form] Too much screen time is ______ for your eyes. (HARM)", "a": ["harmful"]}, {"q": "34. [Word form] We need clear ______ to stay focused. (ORGANIZE)", "a": ["organization"]}, {"q": "35. [Phrase] 2-word phrase (\"log ______\"): Don't forget to ______ out of public computers.", "a": ["log out"]}, {"q": "36. [Phrase] 2-word phrase (\"as ______\"): I will reply as soon ______ possible.", "a": ["as soon"]}, {"q": "37. [Rewrite] He started using this app last month. → He has ______", "a": ["used this app since last month", "used this app since last month.", "been using this app since last month", "been using this app since last month."]}, {"q": "38. [Rewrite] \"Turn off your phone,\" she told me. → She told me ______", "a": ["to turn off my phone", "to turn off my phone."]}, {"q": "39. [Rewrite] Students use tablets in class. → Tablets are ______", "a": ["used in class", "used in class by students", "used in class.", "used in class by students."]}, {"q": "40. [Rewrite] The box was so heavy that I couldn't lift it. → The box was too ______", "a": ["heavy for me to lift", "heavy for me to lift."]}] },
+      7: { mcq: [{"q": "1. Different pronunciation:", "o": ["<u>ch</u>arity", "<u>ch</u>ange", "<u>ch</u>aracter", "<u>ch</u>ildren"], "a": 2, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["f<u>oo</u>d", "m<u>oo</u>n", "b<u>oo</u>k", "r<u>oo</u>m"], "a": 2}, {"q": "3. Different stress:", "o": ["academic", "scientific", "electronic", "university"], "a": 3}, {"q": "4. Different stress:", "o": ["pressure", "balance", "success", "effort"], "a": 2}, {"q": "5. Had he studied harder, he ______ the scholarship.", "o": ["will win", "would win", "would have won", "wins"], "a": 2, "sec": "Part 2 · Vocab, Grammar & Comm (Q5–16 · 3,0đ)"}, {"q": "6. Not only ______ smart, but she is also very kind.", "o": ["she is", "is she", "she was", "was she"], "a": 1}, {"q": "7. I'd rather you ______ late tonight.", "o": ["not stay", "didn't stay", "don't stay", "won't stay"], "a": 1}, {"q": "8. It's high time we ______ action to protect rivers.", "o": ["take", "took", "taken", "will take"], "a": 1}, {"q": "9. She succeeded ______ her determination.", "o": ["because", "in spite of", "thanks to", "although"], "a": 2}, {"q": "10. He denied ______ the glass window.", "o": ["break", "to break", "breaking", "broken"], "a": 2}, {"q": "11. The harder you practice, ______ confident you become.", "o": ["more", "the more", "most", "the most"], "a": 1}, {"q": "12. No sooner had I sat down ______ the bell rang.", "o": ["when", "than", "then", "as"], "a": 1}, {"q": "13. Neither Lan nor her friends ______ coming today.", "o": ["is", "are", "was", "has been"], "a": 1}, {"q": "14. Advisor: \"You should set realistic goals.\" — Student: \"______\"", "o": ["That makes sense.", "Never ever.", "I broke it.", "Yes, yesterday."], "a": 0}, {"q": "15. Sign: \"STAFF ONLY\" means ______ cannot enter.", "o": ["managers", "workers", "visitors", "employees"], "a": 2}, {"q": "16. She managed to keep up ______ the fast pace of the class.", "o": ["with", "to", "at", "for"], "a": 0}, {"q": "17. (Cloze) Growth mindset means believing abilities can improve through ______.", "o": ["effort", "luck", "fear", "sleep"], "a": 0, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Mistakes are not failures; they are valuable ______ to learn.", "o": ["opportunities", "accidents", "problems", "walls"], "a": 0}, {"q": "19. (Cloze) Students who welcome feedback grow much ______.", "o": ["slow", "faster", "worse", "less"], "a": 1}, {"q": "20. (Cloze) Comparing yourself only to yesterday's self reduces ______.", "o": ["confidence", "anxiety", "energy", "hope"], "a": 1}, {"q": "21. (Cloze) Celebrating small wins builds long-term ______.", "o": ["motivation", "boredom", "anger", "silence"], "a": 0}, {"q": "22. (Cloze) Success belongs ______ those who keep trying.", "o": ["at", "with", "to", "on"], "a": 2}, {"q": "23. [Reading] Academic pressure often grows when students believe one exam determines their entire future. Psychologists note that moderate stress sharpens focus, whereas chronic anxiety blocks memory retrieval. Breaking large study goals into manageable daily tasks, exercising briefly, and talking openly with trusted adults dramatically restore emotional balance. What happens when anxiety becomes chronic?", "o": ["It improves sleep", "It blocks memory retrieval", "It guarantees gold medals", "It raises energy"], "a": 1}, {"q": "24. [Reading] Moderate stress can actually ______.", "o": ["sharpen focus", "cause illness", "stop learning", "erase books"], "a": 0}, {"q": "25. [Reading] What helps restore emotional balance?", "o": ["Ignoring sleep", "Breaking goals into daily tasks", "Hiding all feelings", "Quitting exercise"], "a": 1}, {"q": "26. [Reading] The word \"manageable\" means ______.", "o": ["impossible", "easy enough to handle", "extremely loud", "hidden"], "a": 1}, {"q": "27. [Reading] Who should students talk openly with?", "o": ["Strangers online", "Trusted adults", "No one", "Only phones"], "a": 1}, {"q": "28. [Reading] Which statement is TRUE?", "o": ["One exam defines everything", "Moderate stress is different from chronic anxiety", "Exercise harms balance", "Goals should stay huge and vague"], "a": 1}], wr: [{"q": "29. [Word form] Persistent ______ leads to mastery. (PRACTICE)", "a": ["practice"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] Her ______ impressed the entire panel. (DETERMINE)", "a": ["determination"]}, {"q": "31. [Word form] Avoid ______ comparisons with others. (HEALTH)", "a": ["unhealthy"]}, {"q": "32. [Word form] We need ______ solutions, not excuses. (CREATE)", "a": ["creative"]}, {"q": "33. [Word form] The speech was truly ______. (INSPIRE)", "a": ["inspiring"]}, {"q": "34. [Word form] He spoke ______ under pressure. (CALM)", "a": ["calmly"]}, {"q": "35. [Phrase] 2-word phrase (\"cope ______\"): Learn healthy ways to ______ stress.", "a": ["cope with"]}, {"q": "36. [Phrase] 2-word phrase (\"figure ______\"): We will ______ the answer together.", "a": ["figure out"]}, {"q": "37. [Rewrite] I regret not revising earlier. → I wish I ______", "a": ["had revised earlier", "had revised earlier."]}, {"q": "38. [Rewrite] She is such a talented singer that everyone loves her. → She sings so ______", "a": ["well that everyone loves her", "well that everyone loves her."]}, {"q": "39. [Rewrite] They say that the test is fair. → The test is said ______", "a": ["to be fair", "to be fair."]}, {"q": "40. [Rewrite] Although he was exhausted, he kept going. → Despite his ______", "a": ["exhaustion, he kept going", "exhaustion, he kept going."]}] },
+      8: { mcq: [{"q": "1. Different pronunciation:", "o": ["h<u>ear</u>", "n<u>ear</u>", "cl<u>ear</u>", "b<u>ear</u>"], "a": 3, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["stopp<u>ed</u>", "laugh<u>ed</u>", "play<u>ed</u>", "wash<u>ed</u>"], "a": 2}, {"q": "3. Different stress:", "o": ["confident", "positive", "important", "comfortable"], "a": 2}, {"q": "4. Different stress:", "o": ["prepare", "succeed", "achieve", "journey"], "a": 3}, {"q": "5. Stay calm and believe ______ yourself during the exam.", "o": ["on", "in", "at", "to"], "a": 1, "sec": "Part 2 · Vocab, Grammar & Comm (Q5–16 · 3,0đ)"}, {"q": "6. She spent three hours ______ the mock test.", "o": ["do", "to do", "doing", "done"], "a": 2}, {"q": "7. Everyone should try ______ best.", "o": ["their", "his", "hers", "its"], "a": 0}, {"q": "8. This is the school ______ I want to study.", "o": ["which", "who", "where", "whose"], "a": 2}, {"q": "9. You will succeed ______ you never give up.", "o": ["if", "unless", "although", "but"], "a": 0}, {"q": "10. The exam results will be ______ next Monday.", "o": ["announce", "announced", "announcing", "announces"], "a": 1}, {"q": "11. I'm really proud ______ how hard you worked.", "o": ["of", "in", "at", "for"], "a": 0}, {"q": "12. Make sure you ______ all your answers before handing in.", "o": ["check", "forget", "delete", "hide"], "a": 0}, {"q": "13. He has studied ______ January.", "o": ["for", "since", "in", "ago"], "a": 1}, {"q": "14. Mom: \"Good luck tomorrow!\" — Son: \"______\"", "o": ["Thank you, Mom!", "You're welcome.", "No way.", "Never mind."], "a": 0}, {"q": "15. Sign: \"EXAM IN PROGRESS\" tells students to be ______.", "o": ["silent", "loud", "late", "careless"], "a": 0}, {"q": "16. Go to bed early ______ you feel fresh in the morning.", "o": ["so that", "because of", "despite", "however"], "a": 0}, {"q": "17. (Cloze) Exam day is a chance to show what you have ______.", "o": ["learned", "forgot", "hidden", "slept"], "a": 0, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Pack your pens, ruler, and ID card the night ______.", "o": ["after", "before", "later", "tomorrow"], "a": 1}, {"q": "19. (Cloze) A balanced breakfast helps your brain work ______.", "o": ["well", "bad", "slow", "hardly"], "a": 0}, {"q": "20. (Cloze) Take a deep breath if you feel ______ at the start.", "o": ["nervous", "happy", "sleepy", "hungry"], "a": 0}, {"q": "21. (Cloze) Manage your time wisely and never leave questions ______.", "o": ["blank", "answered", "checked", "clear"], "a": 0}, {"q": "22. (Cloze) Trust your preparation and do your ______.", "o": ["worst", "best", "least", "none"], "a": 1}, {"q": "23. [Reading] On June 1st, 2027, thousands of students across Ho Chi Minh City will enter the Grade 10 entrance exam. Those who succeed usually share three habits: consistent daily practice, careful time management, and a positive mindset. Instead of panicking over one tricky question, they move forward and return to it later. Calmness turns preparation into real results. What three habits help students succeed?", "o": ["Skipping sleep, worrying, rushing", "Practice, time management, positive mindset", "Playing games all night", "Copying others"], "a": 1}, {"q": "24. [Reading] What should you do if you see a tricky question?", "o": ["Panic and stop", "Move forward and return later", "Leave the room", "Tear the paper"], "a": 1}, {"q": "25. [Reading] What turns preparation into real results?", "o": ["Anger", "Calmness", "Hurry", "Noise"], "a": 1}, {"q": "26. [Reading] The word \"consistent\" means ______.", "o": ["regular and steady", "random", "rare", "careless"], "a": 0}, {"q": "27. [Reading] When does the exam take place?", "o": ["June 1st, 2027", "January 1st, 2026", "December 25th, 2027", "Never"], "a": 0}, {"q": "28. [Reading] Where will the students take the exam?", "o": ["Across Ho Chi Minh City", "On Mars", "At a beach", "Inside a cinema"], "a": 0}], wr: [{"q": "29. [Word form] Proper ______ brings peace of mind. (PREPARE)", "a": ["preparation"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] Good luck and stay ______! (CONFIDENCE)", "a": ["confident"]}, {"q": "31. [Word form] Check your calculations ______. (CARE)", "a": ["carefully"]}, {"q": "32. [Word form] Hard work leads to ______. (SUCCEED)", "a": ["success"]}, {"q": "33. [Word form] We are ______ about the new school year. (EXCITE)", "a": ["excited"]}, {"q": "34. [Word form] A ______ night's sleep helps your memory. (REST)", "a": ["restful"]}, {"q": "35. [Phrase] 2-word phrase (\"believe ______\"): Always ______ yourself!", "a": ["believe in"]}, {"q": "36. [Phrase] 2-word phrase (\"hand ______\"): Please ______ your exam papers now.", "a": ["hand in"]}, {"q": "37. [Rewrite] Work hard and you will pass. → If you work ______", "a": ["hard, you will pass", "hard, you will pass."]}, {"q": "38. [Rewrite] \"I believe in you,\" Dad said to me. → Dad told me that he ______", "a": ["believed in me", "believed in me."]}, {"q": "39. [Rewrite] They will announce the scores tomorrow. → The scores will ______", "a": ["be announced tomorrow", "be announced tomorrow."]}, {"q": "40. [Rewrite] She is too nervous to answer quickly. → She is so ______", "a": ["nervous that she cannot answer quickly", "nervous that she cannot answer quickly.", "nervous that she can't answer quickly", "nervous that she can't answer quickly."]}] },
+      1: { mcq: [
+      // P1: Phonetics Q1-4
+      { q: '1. Choose the word whose underlined part differs in pronunciation:', o: ['<u>ed</u>ucated', 'watch<u>ed</u>', 'laugh<u>ed</u>', 'miss<u>ed</u>'], a: 0, sec: 'Part 1 · Phonetics (Q1–4 · 1,0đ)' },
+      { q: '2. Choose the word whose underlined part differs in pronunciation:', o: ['s<u>ch</u>ool', '<u>ch</u>emistry', '<u>ch</u>eese', '<u>ch</u>orus'], a: 2 },
+      { q: '3. Choose the word with a different stress pattern:', o: ['environment', 'traditional', 'community', 'celebrate'], a: 3 },
+      { q: '4. Choose the word with a different stress pattern:', o: ['happy', 'modern', 'protect', 'listen'], a: 2 },
+      // P2: Vocab, Grammar & Communication Q5-16
+      { q: '5. She has lived in Ho Chi Minh City ______ 2018.', o: ['for', 'since', 'in', 'during'], a: 1, sec: 'Part 2 · Vocabulary, Grammar & Communication (Q5–16 · 3,0đ)' },
+      { q: '6. If we ______ more trees, the air will be cleaner.', o: ['plant', 'planted', 'will plant', 'are planting'], a: 0 },
+      { q: '7. The book ______ I borrowed yesterday is very useful for my exam.', o: ['who', 'which', 'where', 'whose'], a: 1 },
+      { q: '8. Remember to turn ______ the lights before leaving the classroom.', o: ['on', 'up', 'off', 'in'], a: 2 },
+      { q: '9. My brother enjoys ______ football with his friends after school.', o: ['play', 'to play', 'played', 'playing'], a: 3 },
+      { q: '10. They suggested ______ public transport to reduce traffic jams.', o: ['use', 'using', 'to use', 'used'], a: 1 },
+      { q: '11. Although it rained heavily, they ______ the clean-up activity.', o: ['continued', 'cancelled', 'stopped', 'forgot'], a: 0 },
+      { q: '12. The new bridge was ______ last month to ease congestion.', o: ['build', 'building', 'built', 'builds'], a: 2 },
+      { q: '13. Nam wishes he ______ taller to join the school basketball team.', o: ['is', 'was', 'will be', 'has been'], a: 1 },
+      { q: '14. Lan: "Would you like to go to the book fair this Sunday?" — Minh: "______"', o: ["Yes, I'd love to.", 'No, I am busy yesterday.', 'You are welcome.', 'Never mind.'], a: 0 },
+      { q: '15. Sign: "QUIET ZONE" means you ______.', o: ['can shout loudly', 'must keep your voice down', 'should turn on music', 'have to leave now'], a: 1 },
+      { q: '16. Students should check information carefully ______ trusting online posts.', o: ['before', 'because', 'so', 'although'], a: 0 },
+      // P3a: Reading Cloze 80-100 words Q17-22
+      { q: '17. (Cloze) Reading books every day is a wonderful habit ______ helps students expand their vocabulary.', o: ['who', 'that', 'where', 'when'], a: 1, sec: 'Part 3 · Reading (Q17–28 · 3,0đ) — Đoạn điền khuyết (~90 chữ) & Đọc hiểu (~180 chữ)' },
+      { q: '18. (Cloze) Even 20 minutes of reading before bed can reduce ______ after a long day at school.', o: ['stress', 'stressed', 'stressful', 'stressing'], a: 0 },
+      { q: '19. (Cloze) In addition, books encourage young readers ______ creatively and understand different cultures.', o: ['think', 'thinking', 'to think', 'thought'], a: 2 },
+      { q: '20. (Cloze) Libraries provide a quiet place ______ students can borrow books for free.', o: ['which', 'where', 'who', 'whose'], a: 1 },
+      { q: '21. (Cloze) Instead of scrolling on phones late at night, we should ______ a good story.', o: ['give up', 'pick up', 'put off', 'break down'], a: 1 },
+      { q: '22. (Cloze) Good reading skills will certainly help you succeed ______ high school.', o: ['at', 'on', 'in', 'with'], a: 2 },
+      // P3b: Reading Comprehension (~180 words) Q23-28
+      { q: '23. [Reading] Green spaces in Ho Chi Minh City include parks, tree-lined streets, and community gardens. They absorb heat, filter dust, and give residents a peaceful place to exercise. Students who spend time outdoors after class often feel fresher and concentrate better. However, rapid urbanization sometimes reduces natural areas, so local groups are planting trees along canals and schoolyards. Everyone can help by avoiding littering and caring for young plants. What is the main idea of the passage?', o: ['Why parks should be closed', 'The benefits and protection of urban green spaces', 'How to build taller skyscrapers', 'Sports rules for students'], a: 1 },
+      { q: '24. [Reading] According to the passage, green spaces help ______.', o: ['increase noise', 'absorb heat and filter dust', 'create traffic jams', 'replace schools'], a: 1 },
+      { q: '25. [Reading] Spending time outdoors after class helps students ______.', o: ['sleep in class', 'feel fresher and concentrate better', 'forget homework', 'spend more money'], a: 1 },
+      { q: '26. [Reading] The word "residents" in line 2 is closest in meaning to ______.', o: ['people living in an area', 'foreign tourists', 'school teachers', 'bus drivers'], a: 0 },
+      { q: '27. [Reading] What is reducing natural areas according to the passage?', o: ['School libraries', 'Rapid urbanization', 'Tree planting', 'Morning exercise'], a: 1 },
+      { q: '28. [Reading] Which action is NOT mentioned as a way everyone can help?', o: ['Avoiding littering', 'Caring for young plants', 'Planting trees along canals', 'Cutting down old trees'], a: 3 }
+    ], wr: [
+      // Word form Q29-34
+      { q: '29. [Word form] She always speaks ______ to her grandparents. (POLITE)', a: ['politely'], sec: 'Part 4 · Writing (Q29–40 · 3,0đ)' },
+      { q: '30. [Word form] Solar energy is clean and ______. (RENEW)', a: ['renewable'] },
+      { q: '31. [Word form] We need more ______ to keep the park clean. (VOLUNTEER)', a: ['volunteers'] },
+      { q: '32. [Word form] That movie was really ______. (INTEREST)', a: ['interesting'] },
+      { q: '33. [Word form] Air ______ is a serious problem in big cities. (POLLUTE)', a: ['pollution'] },
+      { q: '34. [Word form] He felt ______ after passing the entrance exam. (HAPPINESS)', a: ['happy'] },
+      // Phrase from clue Q35-36
+      { q: '35. [Phrase] Fill a suitable 2-word phrase ("take ______" = look after): Parents ______ of their children.', a: ['take care'] },
+      { q: '36. [Phrase] Fill a suitable 2-word phrase ("because ______"): The match stopped ______ the rain.', a: ['because of'] },
+      // Sentence transformation Q37-40
+      { q: '37. [Rewrite] I last saw Mai two months ago. → I haven\'t ______', a: ['seen mai for two months', 'seen mai for two months.'] },
+      { q: '38. [Rewrite] "I am studying hard," said Nam. → Nam said that he ______', a: ['was studying hard', 'was studying hard.'] },
+      { q: '39. [Rewrite] They will open a new library next year. → A new library will ______', a: ['be opened next year', 'be opened next year.'] },
+      { q: '40. [Rewrite] He was tired, so he went to bed early. → Because he ______', a: ['was tired, he went to bed early', 'was tired, he went to bed early.'] }
+    ] },
+      3: { mcq: [{"q": "1. Different pronunciation:", "o": ["<u>th</u>ink", "<u>th</u>ree", "<u>th</u>is", "<u>th</u>ank"], "a": 2, "sec": "Part 1 · Phonetics (Q1–4 · 1,0đ)"}, {"q": "2. Different pronunciation:", "o": ["c<u>a</u>ke", "f<u>a</u>ce", "l<u>a</u>ke", "h<u>a</u>t"], "a": 3}, {"q": "3. Different stress pattern:", "o": ["family", "morning", "garden", "advice"], "a": 3}, {"q": "4. Different stress pattern:", "o": ["important", "beautiful", "wonderful", "dangerous"], "a": 0}, {"q": "5. We usually have dinner together ______ 7 p.m.", "o": ["in", "on", "at", "for"], "a": 2, "sec": "Part 2 · Vocab, Grammar & Communication (Q5–16 · 3,0đ)"}, {"q": "6. My sister is interested ______ learning Chinese.", "o": ["in", "on", "at", "about"], "a": 0}, {"q": "7. You ______ drink enough water every day.", "o": ["should", "mustn't", "can't", "might not"], "a": 0}, {"q": "8. When I arrived, my parents ______ dinner.", "o": ["cook", "were cooking", "are cooking", "have cooked"], "a": 1}, {"q": "9. This is the park ______ we jog every Sunday.", "o": ["who", "which", "where", "whose"], "a": 2}, {"q": "10. He doesn't like coffee, ______?", "o": ["does he", "doesn't he", "is he", "did he"], "a": 0}, {"q": "11. If I had more free time, I ______ a guitar class.", "o": ["join", "will join", "would join", "joined"], "a": 2}, {"q": "12. Our teacher told us ______ quiet during the exam.", "o": ["keep", "to keep", "keeping", "kept"], "a": 1}, {"q": "13. I haven't eaten Pho ______ last week.", "o": ["for", "since", "in", "ago"], "a": 1}, {"q": "14. Minh: \"How do you go to school?\" — An: \"______\"", "o": ["By bicycle.", "At 6:30 a.m.", "Yes, I do.", "It is near."], "a": 0}, {"q": "15. Sign: \"NO PARKING\" means drivers ______ stop their cars here.", "o": ["must", "can", "must not", "should"], "a": 2}, {"q": "16. She studied hard ______ she wanted to pass the exam.", "o": ["although", "because", "however", "but"], "a": 1}, {"q": "17. (Cloze) Having a healthy breakfast gives students ______ for the whole morning.", "o": ["energy", "energetic", "energetically", "tired"], "a": 0, "sec": "Part 3 · Reading (Q17–28 · 3,0đ)"}, {"q": "18. (Cloze) Eggs, fruit, and milk are simple foods that are easy to ______.", "o": ["prepare", "prepared", "preparing", "preparation"], "a": 0}, {"q": "19. (Cloze) Students who skip breakfast often feel sleepy ______ class.", "o": ["on", "at", "in", "to"], "a": 2}, {"q": "20. (Cloze) Eating together as a family also brings ______ closer.", "o": ["anyone", "everyone", "nothing", "nowhere"], "a": 1}, {"q": "21. (Cloze) Parents can ask about their children's plans ______ the day.", "o": ["for", "by", "from", "with"], "a": 0}, {"q": "22. (Cloze) A good morning routine always starts with ______ habits.", "o": ["bad", "small", "late", "noisy"], "a": 1}, {"q": "23. [Reading] Family dinners are more than just meals. Sitting around the table without phones helps parents and children talk openly about school, friends, and daily challenges. Researchers find that teenagers who eat with their families regularly feel more supported and build stronger communication skills. Even busy families can try sharing dinner together three evenings a week. What is the main benefit of phone-free family dinners?", "o": ["They save electricity", "They help family members communicate openly", "They make food cheaper", "They shorten school hours"], "a": 1}, {"q": "24. [Reading] According to the passage, teenagers who eat with their families regularly feel ______.", "o": ["more supported", "more tired", "more bored", "less confident"], "a": 0}, {"q": "25. [Reading] How often does the passage suggest busy families share dinner?", "o": ["Every hour", "Three evenings a week", "Once a year", "Never"], "a": 1}, {"q": "26. [Reading] The word \"regularly\" means ______.", "o": ["rarely", "often and consistently", "suddenly", "loudly"], "a": 1}, {"q": "27. [Reading] What should families keep away from the dinner table?", "o": ["Spoons", "Bowls", "Phones", "Chairs"], "a": 2}, {"q": "28. [Reading] Which skill becomes stronger through family meals?", "o": ["Driving", "Communication", "Painting", "Swimming"], "a": 1}], wr: [{"q": "29. [Word form] Regular exercise keeps us ______. (HEALTH)", "a": ["healthy"], "sec": "Part 4 · Writing (Q29–40 · 3,0đ)"}, {"q": "30. [Word form] She answered every question ______. (CARE)", "a": ["carefully"]}, {"q": "31. [Word form] Our school has great ______ for sports. (EQUIP)", "a": ["equipment"]}, {"q": "32. [Word form] English is an ______ language. (NATION)", "a": ["international"]}, {"q": "33. [Word form] He drives very ______ on rainy roads. (SAFE)", "a": ["safely"]}, {"q": "34. [Word form] Don't be ______ about the test; stay calm! (WORRY)", "a": ["worried"]}, {"q": "35. [Phrase] 2-word phrase (\"give ______\" = stop trying): Never ______ on your dream!", "a": ["give up"]}, {"q": "36. [Phrase] 2-word phrase (\"on ______\" = not late): The train arrived right ______.", "a": ["on time"]}, {"q": "37. [Rewrite] She is too young to drive a car. → She is not old ______", "a": ["enough to drive a car", "enough to drive a car."]}, {"q": "38. [Rewrite] \"I will visit you tomorrow,\" said Hoa. → Hoa said that she ______", "a": ["would visit me the next day", "would visit me the next day.", "would visit me the following day", "would visit me the following day."]}, {"q": "39. [Rewrite] They clean the classroom every day. → The classroom is ______", "a": ["cleaned every day", "cleaned every day."]}, {"q": "40. [Rewrite] No mountain in Vietnam is higher than Fansipan. → Fansipan is the ______", "a": ["highest mountain in vietnam", "highest mountain in vietnam."]}] },
+      2: { mcq: [
+      { q: '1. Different pronunciation:', o: ['book<u>s</u>', 'map<u>s</u>', 'bag<u>s</u>', 'cat<u>s</u>'], a: 2, sec: 'Part 1 · Phonetics (Q1–4 · 1,0đ)' },
+      { q: '2. Different pronunciation:', o: ['decid<u>ed</u>', 'visit<u>ed</u>', 'need<u>ed</u>', 'work<u>ed</u>'], a: 3 },
+      { q: '3. Different stress pattern:', o: ['teacher', 'student', 'doctor', 'enjoy'], a: 3 },
+      { q: '4. Different stress pattern:', o: ['festival', 'volunteer', 'energy', 'history'], a: 1 },
+      { q: '5. We have studied English ______ five years.', o: ['since', 'for', 'ago', 'from'], a: 1, sec: 'Part 2 · Vocab, Grammar & Communication (Q5–16 · 3,0đ)' },
+      { q: '6. Unless you hurry up, you ______ the morning bus.', o: ['miss', 'missed', 'will miss', 'would miss'], a: 2 },
+      { q: '7. The woman ______ lives next door is a famous nurse.', o: ['who', 'which', 'where', 'when'], a: 0 },
+      { q: '8. My mother is looking forward to ______ my grandparents.', o: ['visit', 'visiting', 'visited', 'to visit'], a: 1 },
+      { q: '9. Please look ______ the new words in a dictionary.', o: ['at', 'after', 'up', 'for'], a: 2 },
+      { q: '10. This museum ______ in 1929.', o: ['built', 'was built', 'is building', 'builds'], a: 1 },
+      { q: '11. She speaks English very ______.', o: ['fluent', 'fluency', 'fluently', 'most fluent'], a: 2 },
+      { q: '12. He asked me where I ______ the previous weekend.', o: ['go', 'went', 'had gone', 'will go'], a: 2 },
+      { q: '13. Let\'s recycle plastic bottles, ______?', o: ['shall we', 'will we', 'do we', 'don\'t we'], a: 0 },
+      { q: '14. Phong: "Thank you for helping me carry these books." — Hoa: "______"', o: ['My pleasure.', 'No, thanks.', 'Never again.', 'Same to you.'], a: 0 },
+      { q: '15. Sign: "NO LITTERING" means you must ______.', o: ['throw trash anywhere', 'put trash in bins', 'bring more bags', 'leave quickly'], a: 1 },
+      { q: '16. It was ______ a hot day that everyone stayed indoors.', o: ['so', 'very', 'such', 'too'], a: 2 },
+      { q: '17. (Cloze) Cycling to school is a great way to stay ______.', o: ['health', 'healthy', 'healthily', 'unhealthy'], a: 1, sec: 'Part 3 · Reading (Q17–28 · 3,0đ)' },
+      { q: '18. (Cloze) It also helps reduce air ______ in crowded cities.', o: ['pollution', 'pollute', 'polluted', 'polluting'], a: 0 },
+      { q: '19. (Cloze) Before riding, students should check the brakes and ______ a helmet.', o: ['take', 'wear', 'bring', 'hold'], a: 1 },
+      { q: '20. (Cloze) Riding along quiet streets saves money ______ bus tickets.', o: ['in', 'at', 'on', 'for'], a: 2 },
+      { q: '21. (Cloze) Many schools now build safe parking areas ______ bicycles.', o: ['for', 'with', 'by', 'from'], a: 0 },
+      { q: '22. (Cloze) If more people cycle, our streets will become ______.', o: ['clean', 'cleaner', 'cleanest', 'cleanly'], a: 1 },
+      { q: '23. [Reading] Water is essential for every living creature, yet many cities face shortages during dry months. Simple habits at home can save hundreds of liters each week. Turning off the tap while brushing teeth, fixing leaky pipes quickly, and watering plants early in the morning all prevent waste. Schools can also teach students to reuse rainwater for school gardens. Small daily actions protect clean water for the future. What is the main topic?', o: ['How to swim safely', 'Simple ways to save water', 'Types of tropical fish', 'Building swimming pools'], a: 1 },
+      { q: '24. [Reading] When should you water plants to prevent waste?', o: ['At noon', 'Early in the morning', 'During heavy rain', 'Never'], a: 1 },
+      { q: '25. [Reading] Turning off the tap while brushing teeth helps ______.', o: ['save water', 'waste money', 'break pipes', 'dry gardens'], a: 0 },
+      { q: '26. [Reading] The word "essential" means ______.', o: ['boring', 'very important', 'expensive', 'dangerous'], a: 1 },
+      { q: '27. [Reading] What can schools reuse for gardens?', o: ['Plastic bags', 'Rainwater', 'Cooking oil', 'Old paint'], a: 1 },
+      { q: '28. [Reading] Which habit is NOT mentioned?', o: ['Fixing leaky pipes', 'Turning off taps while brushing', 'Reusing rainwater', 'Taking longer hot showers'], a: 3 }
+    ], wr: [
+      { q: '29. [Word form] She gave a ______ presentation yesterday. (WONDER)', a: ['wonderful'], sec: 'Part 4 · Writing (Q29–40 · 3,0đ)' },
+      { q: '30. [Word form] We should use energy ______. (EFFICIENT)', a: ['efficiently'] },
+      { q: '31. [Word form] His ______ helped us finish the project early. (KIND)', a: ['kindness'] },
+      { q: '32. [Word form] Plastic bags are ______ to sea turtles. (HARM)', a: ['harmful'] },
+      { q: '33. [Word form] There are many ______ in Ho Chi Minh City. (TOUR)', a: ['tourists'] },
+      { q: '34. [Word form] It is ______ to walk alone at midnight. (SAFE)', a: ['unsafe'] },
+      { q: '35. [Phrase] 2-word phrase ("turn ______" = arrive/appear): Only ten students ______ on time.', a: ['turned up'] },
+      { q: '36. [Phrase] 2-word phrase ("in ______" = in fact/indeed): He looks quiet, ______ he is very friendly.', a: ['in fact'] },
+      { q: '37. [Rewrite] She started playing piano in 2021. → She has ______', a: ['played piano since 2021', 'played piano since 2021.', 'been playing piano since 2021', 'been playing piano since 2021.'] },
+      { q: '38. [Rewrite] "Do you like music?" he asked me. → He asked me if ______', a: ['i liked music', 'i liked music.'] },
+      { q: '39. [Rewrite] People speak English all over the world. → English is ______', a: ['spoken all over the world', 'spoken all over the world.'] },
+      { q: '40. [Rewrite] Study hard or you will fail the test. → If you don\'t ______', a: ['study hard, you will fail the test', 'study hard, you will fail the test.'] }
+    ] }
+    };
+
+    function renderEng(de){
+      const d=ENG_DATA[de]; let html='';
+      d.mcq.forEach((it,i)=>{
+        if(it.sec) html+=`<h3 style="color:var(--gold);margin:10px 0 6px;">${it.sec}</h3>`;
+        html+=`<div class="eng-q"><p>${it.q}</p><div class="eng-opts">`+it.o.map((op,oi)=>`<label class="eng-opt"><input type="radio" name="e${de}_m_${i}" value="${oi}"/><span>${String.fromCharCode(65+oi)}. ${op}</span></label>`).join('')+`</div><div class="eng-fb" id="e${de}_fbm_${i}"></div></div>`;
+      });
+      d.wr.forEach((it,i)=>{
+        if(it.sec) html+=`<h3 style="color:var(--gold);margin:12px 0 6px;">${it.sec}</h3>`;
+        html+=`<div class="eng-q"><p>${it.q}</p><input class="eng-input" id="e${de}_w_${i}" placeholder="Nhập câu trả lời..."/><div class="eng-fb" id="e${de}_fbw_${i}"></div></div>`;
+      });
+      document.getElementById('engRoot'+de).innerHTML=html;
+      document.getElementById('engScore'+de).textContent='Chưa chấm';
+    }
+
+    function gradeEng(de){
+      const d=ENG_DATA[de]; let ok=0;
+      d.mcq.forEach((it,i)=>{
+        const c=document.querySelector(`input[name="e${de}_m_${i}"]:checked`);
+        const f=document.getElementById(`e${de}_fbm_${i}`);
+        if(c&&Number(c.value)===it.a){ ok++; f.textContent='✅ Đúng (+0,25đ)'; f.className='eng-fb ok'; }
+        else { f.textContent=`❌ Đáp án: ${String.fromCharCode(65+it.a)}`; f.className='eng-fb no'; }
+      });
+      d.wr.forEach((it,i)=>{
+        const v=document.getElementById(`e${de}_w_${i}`).value.trim().toLowerCase().replace(/\s+/g,' ');
+        const f=document.getElementById(`e${de}_fbw_${i}`);
+        if(it.a.includes(v)){ ok++; f.textContent='✅ Đúng (+0,25đ)'; f.className='eng-fb ok'; }
+        else { f.textContent=`❌ Gợi ý: ${it.a[0]}`; f.className='eng-fb no'; }
+      });
+      const pts=(ok*0.25).toFixed(2).replace('.',',');
+      document.getElementById('engScore'+de).textContent=`${ok}/40 câu · ${pts} / 10,0đ`;
+      const st=getState(); st.scores=st.scores||{}; st.scores[String(de).padStart(2,'0')]=pts; setState(st); renderCatalog();
+    }
+
+    renderCatalog(); loadNotes(); renderEng(1); renderEng(2); renderEng(3); renderEng(4); renderEng(5); renderEng(6); renderEng(7); renderEng(8);
+  </script>
+</body>
+</html>
